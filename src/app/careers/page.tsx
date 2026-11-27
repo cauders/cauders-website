@@ -4,7 +4,7 @@ import { jobOpenings } from '@/lib/data';
 import { buildBreadcrumbJsonLd, buildPageMetadata, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Careers — Build Software & AI Systems',
+  title: 'Careers | Build Software & AI Systems',
   description:
     'Join our team of software engineers, cloud architects, and AI developers. Explore open roles, engineering culture, and career growth at Cauders.',
   path: '/careers',

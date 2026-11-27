@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useRef, useMemo } from 'react';
+import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { ChevronDown, ListFilter } from 'lucide-react';
 import SectionHeading from './SectionHeading';
@@ -38,7 +38,18 @@ export default function PolicyLayout({
 
   const [activeId, setActiveId] = useState<string>(normalizedSections[0]?.id || '');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [indicator, setIndicator] = useState<{ top: number; height: number; ready: boolean }>({
+    top: 0,
+    height: 0,
+    ready: false,
+  });
+
   const isClickScrolling = useRef(false);
+  const clickScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeIdRef = useRef<string>(normalizedSections[0]?.id || '');
+  const articleRef = useRef<HTMLElement | null>(null);
+  const desktopButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const sectionOffsetsRef = useRef<{ id: string; top: number }[]>([]);
 
   const headingLines = useMemo(() => {
     const words = title.trim().split(' ');
@@ -49,18 +60,32 @@ export default function PolicyLayout({
     ];
   }, [title]);
 
-  const scrollToSection = (id: string) => {
+  const measureSections = useCallback(() => {
+    sectionOffsetsRef.current = normalizedSections
+      .map((sec) => {
+        const el = document.getElementById(sec.id);
+        if (!el) return null;
+        return {
+          id: sec.id,
+          top: Math.round(el.getBoundingClientRect().top + window.scrollY),
+        };
+      })
+      .filter((item): item is { id: string; top: number } => item !== null);
+  }, [normalizedSections]);
+
+  const scrollToSection = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
 
     isClickScrolling.current = true;
+    activeIdRef.current = id;
     setActiveId(id);
     setMobileMenuOpen(false);
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
     const navOffset = isMobile ? 165 : 120;
     const elementPosition = el.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+    const offsetPosition = elementPosition + window.scrollY - navOffset;
 
     window.scrollTo({
       top: offsetPosition,
@@ -71,48 +96,138 @@ export default function PolicyLayout({
       window.history.replaceState(null, '', `#${id}`);
     }
 
-    setTimeout(() => {
+    if (clickScrollTimerRef.current) {
+      clearTimeout(clickScrollTimerRef.current);
+    }
+    clickScrollTimerRef.current = setTimeout(() => {
       isClickScrolling.current = false;
-    }, 800);
-  };
+    }, 750);
+  }, []);
 
   useEffect(() => {
+    let hashTimer: ReturnType<typeof setTimeout> | null = null;
+    let rafId = 0;
+
+    measureSections();
+
     if (typeof window !== 'undefined' && window.location.hash) {
       const hashId = window.location.hash.replace('#', '');
       if (normalizedSections.some((s) => s.id === hashId)) {
-        setTimeout(() => scrollToSection(hashId), 200);
+        hashTimer = setTimeout(() => scrollToSection(hashId), 150);
       }
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isClickScrolling.current) return;
+    const updateActiveOnScroll = () => {
+      rafId = 0;
+      if (isClickScrolling.current) return;
 
-        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
-        if (visibleEntries.length > 0) {
-          visibleEntries.sort((a, b) => {
-            const aTop = Math.abs(a.boundingClientRect.top - 120);
-            const bTop = Math.abs(b.boundingClientRect.top - 120);
-            return aTop - bTop;
-          });
-          setActiveId(visibleEntries[0].target.id);
+      const offsets = sectionOffsetsRef.current;
+      if (offsets.length === 0) return;
+
+      const scrollPos = window.scrollY + 150;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+      let nextId = offsets[0].id;
+      if (atBottom) {
+        nextId = offsets[offsets.length - 1].id;
+      } else {
+        for (let i = 0; i < offsets.length; i++) {
+          if (offsets[i].top <= scrollPos) {
+            nextId = offsets[i].id;
+          } else {
+            break;
+          }
         }
-      },
-      {
-        rootMargin: '-100px 0px -60% 0px',
-        threshold: [0, 0.25, 0.5, 0.75, 1.0],
       }
-    );
 
-    normalizedSections.forEach((section) => {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
+      if (nextId !== activeIdRef.current) {
+        activeIdRef.current = nextId;
+        setActiveId(nextId);
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveOnScroll);
+    };
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && articleRef.current) {
+      resizeObserver = new ResizeObserver(() => measureSections());
+      resizeObserver.observe(articleRef.current);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => measureSections()).catch(() => {});
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', measureSections, { passive: true });
+
+    return () => {
+      if (hashTimer) clearTimeout(hashTimer);
+      if (clickScrollTimerRef.current) clearTimeout(clickScrollTimerRef.current);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', measureSections);
+    };
+  }, [normalizedSections, measureSections, scrollToSection]);
+
+  const updateIndicator = useCallback(() => {
+    const btn = desktopButtonRefs.current[activeId];
+    if (!btn) return;
+    setIndicator({
+      top: btn.offsetTop,
+      height: btn.offsetHeight,
+      ready: true,
     });
+    const nav = btn.closest('nav');
+    if (nav) {
+      const btnTop = btn.offsetTop;
+      const btnBottom = btnTop + btn.offsetHeight;
+      if (btnTop < nav.scrollTop) {
+        nav.scrollTo({ top: Math.max(0, btnTop - 8), behavior: 'smooth' });
+      } else if (btnBottom > nav.scrollTop + nav.clientHeight) {
+        nav.scrollTo({ top: btnBottom - nav.clientHeight + 8, behavior: 'smooth' });
+      }
+    }
+  }, [activeId]);
 
-    return () => observer.disconnect();
-  }, [normalizedSections]);
+  useEffect(() => {
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator, { passive: true });
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [updateIndicator]);
 
   const activeSection = normalizedSections.find((s) => s.id === activeId) || normalizedSections[0];
+
+  const renderedSections = useMemo(
+    () =>
+      normalizedSections.map((section, index) => (
+        <section
+          key={section.id}
+          id={section.id}
+          data-policy-section={section.id}
+          className="scroll-mt-44 lg:scroll-mt-32 pt-2 pb-12 border-b border-black/[0.07] dark:border-white/[0.08] last:border-b-0"
+        >
+          <div className="flex items-start gap-3 sm:gap-4 mb-5">
+            <span className="flex-shrink-0 inline-flex items-center justify-center font-mono font-bold text-xs text-[#09555A] dark:text-primary bg-[#09555A]/10 dark:bg-primary/10 border border-[#09555A]/20 dark:border-primary/20 rounded-xl w-8 h-8 mt-0.5 shadow-sm">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-headline tracking-tight leading-tight">
+              {section.title}
+            </h2>
+          </div>
+
+          <div className="text-zinc-700 dark:text-zinc-300 space-y-4 text-sm sm:text-base leading-relaxed pl-0 sm:pl-12 [&_p]:leading-relaxed [&_h3]:text-foreground [&_h3]:font-headline [&_h3]:font-bold [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:space-y-2 [&_li]:leading-relaxed [&_a]:text-[#09555A] dark:[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[#09555A]/30 dark:[&_a]:decoration-primary/40 hover:[&_a]:decoration-[#09555A] dark:hover:[&_a]:decoration-primary hover:[&_a]:text-[#003431] [&_a]:font-semibold [&_a]:transition-colors">
+            {section.content}
+          </div>
+        </section>
+      )),
+    [normalizedSections]
+  );
 
   return (
     <div className="relative min-h-screen text-foreground overflow-x-clip">
@@ -136,7 +251,7 @@ export default function PolicyLayout({
             subheadingClassName="max-w-2xl mx-auto text-center"
           />
           <ScrollFadeIn delay={120}>
-            <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] backdrop-blur-sm text-xs text-zinc-600 dark:text-zinc-400 font-medium">
+            <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] text-xs text-zinc-600 dark:text-zinc-400 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               <span>Last Updated: {lastUpdated}</span>
             </div>
@@ -145,7 +260,7 @@ export default function PolicyLayout({
 
         {/* Mobile Jump-to Dropdown (< lg screens) */}
         <div className="lg:hidden mb-8 sticky top-24 z-20">
-          <div className="bg-white/95 dark:bg-card/95 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-2 shadow-[0_8px_30px_rgba(0,49,46,0.08)]">
+          <div className="bg-white dark:bg-card border border-black/[0.08] dark:border-white/[0.1] rounded-2xl p-2 shadow-[0_8px_30px_rgba(0,49,46,0.08)]">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -170,9 +285,9 @@ export default function PolicyLayout({
                       key={section.id}
                       onClick={() => scrollToSection(section.id)}
                       className={cn(
-                        'w-full flex items-start gap-2.5 px-3 py-2.5 text-left rounded-xl text-xs transition-colors',
+                        'w-full flex items-start gap-2.5 px-3 py-2.5 text-left rounded-xl text-xs font-medium transition-colors',
                         isActive
-                          ? 'bg-[#003431] text-white font-medium shadow-sm'
+                          ? 'bg-[#003431] text-white shadow-sm'
                           : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05]'
                       )}
                     >
@@ -184,7 +299,7 @@ export default function PolicyLayout({
                       >
                         {String(idx + 1).padStart(2, '0')}.
                       </span>
-                      <span className="truncate font-medium">{section.title}</span>
+                      <span className="truncate">{section.title}</span>
                     </button>
                   );
                 })}
@@ -197,7 +312,7 @@ export default function PolicyLayout({
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
           {/* Left Sticky Sidebar (TOC) - Desktop */}
           <aside className="hidden lg:block w-72 xl:w-80 flex-shrink-0 sticky top-28 xl:top-32">
-            <div className="rounded-3xl border border-black/[0.07] dark:border-white/[0.08] bg-white/90 dark:bg-card/90 backdrop-blur-xl p-5 xl:p-6 shadow-[0_12px_40px_rgba(0,49,46,0.06)] dark:shadow-none">
+            <div className="rounded-3xl border border-black/[0.07] dark:border-white/[0.08] bg-white dark:bg-card p-5 xl:p-6 shadow-[0_12px_40px_rgba(0,49,46,0.06)] dark:shadow-none">
               <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-black/[0.06] dark:border-white/[0.08]">
                 <div className="flex items-center gap-2">
                   <ListFilter className="w-4 h-4 text-[#09555A] dark:text-primary" />
@@ -210,37 +325,50 @@ export default function PolicyLayout({
                 </span>
               </div>
 
-              {/* Navigation Links */}
-              <nav aria-label="Policy table of contents" className="max-h-[calc(100vh-15rem)] overflow-y-auto pr-1 space-y-1 scrollbar-thin">
-                {normalizedSections.map((section, idx) => {
-                  const isActive = activeId === section.id;
-                  return (
-                    <a
-                      key={section.id}
-                      href={`#${section.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection(section.id);
+              {/* Navigation Buttons with GPU-composited sliding pill */}
+              <nav aria-label="Policy table of contents" className="max-h-[calc(100vh-15rem)] overflow-y-auto pr-1 scrollbar-thin">
+                <div className="relative space-y-1">
+                  {indicator.ready && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 rounded-xl bg-[#003431] shadow-md transition-[transform,height] duration-200 ease-out will-change-transform"
+                      style={{
+                        transform: `translate3d(0, ${indicator.top}px, 0)`,
+                        height: `${indicator.height}px`,
                       }}
-                      className={cn(
-                        'group flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl text-xs xl:text-sm text-left transition-colors duration-200 leading-snug',
-                        isActive
-                          ? 'bg-[#003431] text-white font-medium shadow-md translate-x-0.5'
-                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
-                      )}
-                    >
-                      <span
+                    />
+                  )}
+                  {normalizedSections.map((section, idx) => {
+                    const isActive = activeId === section.id;
+                    return (
+                      <button
+                        type="button"
+                        key={section.id}
+                        ref={(el) => {
+                          desktopButtonRefs.current[section.id] = el;
+                        }}
+                        onClick={() => scrollToSection(section.id)}
+                        aria-current={isActive ? 'true' : undefined}
                         className={cn(
-                          'font-mono text-[11px] font-bold mt-0.5 flex-shrink-0 transition-colors',
-                          isActive ? 'text-primary' : 'text-[#09555A]/60 dark:text-zinc-500 group-hover:text-[#09555A]'
+                          'relative z-10 w-full group flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-medium text-left transition-colors duration-200 leading-snug cursor-pointer',
+                          isActive
+                            ? 'text-white'
+                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                         )}
                       >
-                        {String(idx + 1).padStart(2, '0')}.
-                      </span>
-                      <span className="flex-1 break-words">{section.title}</span>
-                    </a>
-                  );
-                })}
+                        <span
+                          className={cn(
+                            'font-mono text-[11px] font-bold mt-0.5 flex-shrink-0 transition-colors duration-200',
+                            isActive ? 'text-primary' : 'text-[#09555A]/60 dark:text-zinc-500 group-hover:text-[#09555A]'
+                          )}
+                        >
+                          {String(idx + 1).padStart(2, '0')}.
+                        </span>
+                        <span className="flex-1 break-words">{section.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </nav>
 
               {/* Bottom Quick Help Card */}
@@ -262,28 +390,8 @@ export default function PolicyLayout({
           </aside>
 
           {/* Right Column: Policy Content */}
-          <article className="flex-1 min-w-0 max-w-3xl xl:max-w-4xl space-y-12">
-            {normalizedSections.map((section, index) => (
-              <section
-                key={section.id}
-                id={section.id}
-                data-policy-section={section.id}
-                className="scroll-mt-44 lg:scroll-mt-32 pt-2 pb-12 border-b border-black/[0.07] dark:border-white/[0.08] last:border-b-0"
-              >
-                <div className="flex items-start gap-3 sm:gap-4 mb-5">
-                  <span className="flex-shrink-0 inline-flex items-center justify-center font-mono font-bold text-xs text-[#09555A] dark:text-primary bg-[#09555A]/10 dark:bg-primary/10 border border-[#09555A]/20 dark:border-primary/20 rounded-xl w-8 h-8 mt-0.5 shadow-sm">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground font-headline tracking-tight leading-tight">
-                    {section.title}
-                  </h2>
-                </div>
-
-                <div className="text-zinc-700 dark:text-zinc-300 space-y-4 text-sm sm:text-base leading-relaxed pl-0 sm:pl-12 [&_p]:leading-relaxed [&_h3]:text-foreground [&_h3]:font-headline [&_h3]:font-bold [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:space-y-2 [&_li]:leading-relaxed [&_a]:text-[#09555A] dark:[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[#09555A]/30 dark:[&_a]:decoration-primary/40 hover:[&_a]:decoration-[#09555A] dark:hover:[&_a]:decoration-primary hover:[&_a]:text-[#003431] [&_a]:font-semibold [&_a]:transition-colors">
-                  {section.content}
-                </div>
-              </section>
-            ))}
+          <article ref={articleRef} className="flex-1 min-w-0 max-w-3xl xl:max-w-4xl space-y-12">
+            {renderedSections}
           </article>
         </div>
       </div>

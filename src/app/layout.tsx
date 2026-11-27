@@ -72,7 +72,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Cauders — AI, Automation & Software Solutions',
+        alt: 'Cauders | AI, Automation & Software Solutions',
       },
     ],
     locale: 'en_US',

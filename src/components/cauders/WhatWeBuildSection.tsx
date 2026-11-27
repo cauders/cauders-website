@@ -17,28 +17,48 @@ export default function WhatWeBuildSection() {
     if (!videoEl || typeof IntersectionObserver === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let playTimer: ReturnType<typeof setTimeout> | null = null;
-    const observer = new IntersectionObserver(
+    let isVisible = false;
+
+    // 1) Warm-up: start downloading + initialising the decoder well BEFORE the
+    //    card scrolls into view, so no network/decoder work lands mid-scroll.
+    const warmObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          videoEl.preload = 'auto';
+          videoEl.load();
+          warmObserver.disconnect();
+        }
+      },
+      { rootMargin: '1200px 0px' }
+    );
+
+    // 2) Play only while actually on screen; pause otherwise.
+    const playObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (playTimer) clearTimeout(playTimer);
-            playTimer = setTimeout(() => {
-              videoEl.play().catch(() => {});
-            }, 120);
+          isVisible = entry.isIntersecting;
+          if (isVisible && !document.hidden) {
+            videoEl.play().catch(() => {});
           } else {
-            if (playTimer) clearTimeout(playTimer);
             videoEl.pause();
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.15 }
     );
 
-    observer.observe(videoEl);
+    const onVisibilityChange = () => {
+      if (document.hidden) videoEl.pause();
+      else if (isVisible) videoEl.play().catch(() => {});
+    };
+
+    warmObserver.observe(videoEl);
+    playObserver.observe(videoEl);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
-      if (playTimer) clearTimeout(playTimer);
-      observer.disconnect();
+      warmObserver.disconnect();
+      playObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 
@@ -136,26 +156,34 @@ export default function WhatWeBuildSection() {
           {/* COLUMN 2 (Center): Tall Hero Card with Video */}
           <div className="lg:col-span-4 flex flex-col">
             <ScrollFadeIn delay={150} className="h-full">
-              <div className="group relative rounded-3xl overflow-hidden shadow-none transition-all duration-300 hover:-translate-y-1 min-h-[580px] lg:h-full flex flex-col justify-end bg-[#02181b]">
-                <div className="absolute inset-0 w-full h-full bg-[#02181b] overflow-hidden">
+              <div className="group relative rounded-3xl overflow-hidden shadow-none transition-transform duration-300 hover:-translate-y-1 min-h-[580px] lg:h-full flex flex-col justify-end bg-[#02181b]">
+                <div
+                  className="absolute inset-0 w-full h-full bg-[#02181b] overflow-hidden"
+                  style={{ contain: 'strict' }}
+                >
+                  {/*
+                    H.264 MP4 is listed FIRST on purpose: it is hardware-decoded on
+                    virtually every device, whereas VP9 is often software-decoded on
+                    the CPU (the main cause of dropped frames while scrolling).
+                  */}
                   <video
                     ref={videoRef}
                     loop
                     muted
                     playsInline
                     preload="none"
-                    poster="https://res.cloudinary.com/cauders/video/upload/so_0,f_auto,q_auto,w_900/v1792679951/ai-home_oury68.jpg"
+                    poster="https://res.cloudinary.com/cauders/video/upload/so_0,f_auto,q_auto:good,w_900/v1792679951/ai-home_oury68.jpg"
                     disablePictureInPicture
                     aria-hidden="true"
-                    className="w-full h-full object-cover object-center pointer-events-none transform-gpu will-change-transform"
+                    className="w-full h-full object-cover object-center pointer-events-none"
                   >
                     <source
-                      src="https://res.cloudinary.com/cauders/video/upload/f_webm,q_auto:eco,vc_vp9,ac_none,w_900/v1792679951/ai-home_oury68.webm"
-                      type="video/webm"
+                      src="https://res.cloudinary.com/cauders/video/upload/f_mp4,q_auto:good,vc_h264,ac_none,w_900/v1792679951/ai-home_oury68.mp4"
+                      type="video/mp4"
                     />
                     <source
-                      src="https://res.cloudinary.com/cauders/video/upload/f_mp4,q_auto:eco,vc_h264,ac_none,w_900/v1792679951/ai-home_oury68.mp4"
-                      type="video/mp4"
+                      src="https://res.cloudinary.com/cauders/video/upload/f_webm,q_auto:good,vc_vp9,ac_none,w_900/v1792679951/ai-home_oury68.webm"
+                      type="video/webm"
                     />
                   </video>
                 </div>

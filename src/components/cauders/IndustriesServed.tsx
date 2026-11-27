@@ -45,7 +45,7 @@ export default function IndustriesServed() {
  <div className="md:col-span-1">
  <ScrollFadeIn direction="right">
  <p className="text-sm text-foreground max-w-lg">
- Whether you're launching a startup, scaling an enterprise, or optimizing an established business—Cauders delivers insight-driven digital strategies that fit your world.
+ Whether you're launching a startup, scaling an enterprise, or optimizing an established business, Cauders delivers insight-driven digital strategies that fit your world.
  </p>
  </ScrollFadeIn>
  </div>

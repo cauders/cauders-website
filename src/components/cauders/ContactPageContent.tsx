@@ -67,7 +67,7 @@ const consultationPoints = [
   {
     title: 'Strategic Consultation',
     description:
-      "Share your goals and constraints — we'll map out a resilient technical architecture tailored to your needs.",
+      "Share your goals and constraints, and we'll map out a resilient technical architecture tailored to your needs.",
   },
   {
     title: 'Custom Solutions',

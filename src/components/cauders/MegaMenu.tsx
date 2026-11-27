@@ -55,6 +55,16 @@ const industryMenuItems: MenuItem[] = [
   { href: '/industries#logistics-supply-chain', label: 'Logistics & Supply Chain' },
 ];
 
+const toUniquePaths = (items: MenuItem[]) =>
+  Array.from(new Set(items.map((item) => item.href.split('#')[0])));
+
+export const MENU_HREFS_BY_GROUP: Record<'ai' | 'services' | 'industries' | 'company', string[]> = {
+  ai: toUniquePaths(aiMenuItems),
+  services: toUniquePaths(servicesMenuItems),
+  industries: toUniquePaths(industryMenuItems),
+  company: toUniquePaths(companyMenuItems),
+};
+
 export default function MegaMenu({
   activeMenu,
   setActiveMenu,
@@ -89,7 +99,17 @@ export default function MegaMenu({
         <li key={item.href}>
           <Link
             href={item.href}
-            onClick={() => setActiveMenu(null)}
+            prefetch={true}
+            onClick={(e) => {
+              if (pathname === '/industries' && item.href.startsWith('/industries#')) {
+                e.preventDefault();
+                const slug = item.href.split('#')[1];
+                if (slug) {
+                  window.dispatchEvent(new CustomEvent('industry-tab-select', { detail: { slug } }));
+                }
+              }
+              setActiveMenu(null);
+            }}
             className={cn(
               'text-[15px] font-medium transition-colors py-1 flex items-center group w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09555A] rounded-sm',
               isActive ? 'text-zinc font-semibold' : 'text-foreground/80 hover:text-zinc'

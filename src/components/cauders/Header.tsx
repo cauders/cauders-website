@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import MegaMenu from './MegaMenu';
+import MegaMenu, { MENU_HREFS_BY_GROUP } from './MegaMenu';
 import { Button } from '../ui/button';
 import { Menu, X } from 'lucide-react';
 
@@ -27,8 +27,36 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname() || '/';
+  const router = useRouter();
   const timeoutRef = useRef<NodeJS.Timeout>();
   const headerRef = useRef<HTMLElement>(null);
+  const prefetchedRoutesRef = useRef<Set<string>>(new Set());
+
+  const prefetchRoutes = useCallback(
+    (hrefs: string[]) => {
+      hrefs.forEach((href) => {
+        const cleanPath = href.split('#')[0];
+        if (!cleanPath || prefetchedRoutesRef.current.has(cleanPath)) return;
+        prefetchedRoutesRef.current.add(cleanPath);
+        router.prefetch(cleanPath);
+      });
+    },
+    [router]
+  );
+
+  useEffect(() => {
+    const coreRoutes = ['/services', '/industries', '/about', '/contact', '/careers', '/partners', '/case-studies'];
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(() => prefetchRoutes(coreRoutes), { timeout: 2000 });
+      return () => win.cancelIdleCallback?.(idleId);
+    }
+    const timerId = window.setTimeout(() => prefetchRoutes(coreRoutes), 1200);
+    return () => window.clearTimeout(timerId);
+  }, [prefetchRoutes]);
 
   const [isHeaderHiddenByPage, setIsHeaderHiddenByPage] = useState(false);
 
@@ -212,6 +240,7 @@ export default function Header() {
   };
 
   const handleMouseEnter = (menu: 'services' | 'ai' | 'industries' | 'company') => {
+    prefetchRoutes(MENU_HREFS_BY_GROUP[menu]);
     if (isHeaderHiddenByPage) return;
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setActiveMenu(menu);
@@ -250,13 +279,13 @@ export default function Header() {
         className={cn(
           'mx-auto transition-all duration-500 ease-smooth transform-gpu',
           isScrolled &&
-            'relative z-50 w-full max-w-5xl rounded-[9999px] border border-border/20 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md shadow-xl',
+            'relative z-50 w-full max-w-5xl rounded-[9999px] border border-border/20 bg-white/[0.97] dark:bg-zinc-950/[0.97] shadow-xl',
           isHomePageHero &&
             'w-full max-w-[100%] rounded-[0px] border border-b-white/15 border-t-transparent border-x-transparent bg-white/0 shadow-none',
           isImageHero &&
             'w-full max-w-[100%] rounded-[0px] border-b border-transparent bg-transparent shadow-none',
           isLightHero &&
-            'w-full max-w-[100%] rounded-[0px] border-b border-zinc-200 border-t-transparent border-x-transparent bg-white/95 backdrop-blur-sm shadow-none'
+            'w-full max-w-[100%] rounded-[0px] border-b border-zinc-200 border-t-transparent border-x-transparent bg-white/[0.97] shadow-none'
         )}
       >
         <div
@@ -273,7 +302,7 @@ export default function Header() {
           >
             {/* Logo */}
             <div className="flex items-center justify-start min-w-[150px] md:min-w-[180px] shrink-0">
-              <Link href="/" className="hover:opacity-85 transition-opacity">
+              <Link href="/" prefetch={true} className="hover:opacity-85 transition-opacity">
                 <Image
                   src="https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_360/v1786551887/logo-gd_ulbjsm.png"
                   alt="Cauders Logo"
@@ -302,6 +331,7 @@ export default function Header() {
               <div className="relative py-4" onMouseEnter={() => handleMouseEnter('ai')}>
                 <Link
                   href="/services#ai-automation"
+                  prefetch={true}
                   aria-haspopup="true"
                   aria-expanded={activeMenu === 'ai'}
                   onFocus={() => handleMouseEnter('ai')}
@@ -323,6 +353,7 @@ export default function Header() {
               <div className="relative py-4" onMouseEnter={() => handleMouseEnter('services')}>
                 <Link
                   href="/services"
+                  prefetch={true}
                   aria-haspopup="true"
                   aria-expanded={activeMenu === 'services'}
                   onFocus={() => handleMouseEnter('services')}
@@ -336,6 +367,7 @@ export default function Header() {
               <div className="relative py-4" onMouseEnter={() => handleMouseEnter('industries')}>
                 <Link
                   href="/industries"
+                  prefetch={true}
                   aria-haspopup="true"
                   aria-expanded={activeMenu === 'industries'}
                   onFocus={() => handleMouseEnter('industries')}
@@ -349,6 +381,7 @@ export default function Header() {
               <div className="relative py-4" onMouseEnter={() => handleMouseEnter('company')}>
                 <Link
                   href="/about"
+                  prefetch={true}
                   aria-haspopup="true"
                   aria-expanded={activeMenu === 'company'}
                   onFocus={() => handleMouseEnter('company')}
@@ -372,7 +405,7 @@ export default function Header() {
                   variant="zinc"
                   className="rounded-full transition-all duration-300 font-medium shadow-sm"
                 >
-                  <Link href="/contact" onFocus={() => setActiveMenu(null)}>
+                  <Link href="/contact" prefetch={true} onFocus={() => setActiveMenu(null)}>
                     Contact Us
                   </Link>
                 </Button>
@@ -382,7 +415,7 @@ export default function Header() {
                   variant="outline"
                   className="rounded-full transition-all duration-300 font-medium border-2 border-zinc-900 text-zinc-900 bg-transparent hover:bg-zinc-900 hover:text-white shadow-none"
                 >
-                  <Link href="/contact" onFocus={() => setActiveMenu(null)}>
+                  <Link href="/contact" prefetch={true} onFocus={() => setActiveMenu(null)}>
                     Contact Us
                   </Link>
                 </Button>
@@ -392,7 +425,7 @@ export default function Header() {
                   variant="outline"
                   className="rounded-full transition-all duration-300 font-medium border-2 border-white text-white bg-transparent hover:bg-white hover:text-foreground shadow-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
                 >
-                  <Link href="/contact" onFocus={() => setActiveMenu(null)}>
+                  <Link href="/contact" prefetch={true} onFocus={() => setActiveMenu(null)}>
                     Contact Us
                   </Link>
                 </Button>
@@ -402,7 +435,7 @@ export default function Header() {
                   variant="outline"
                   className="rounded-full transition-all duration-300 font-medium border-2 border-white text-white bg-transparent hover:bg-white hover:text-foreground shadow-none"
                 >
-                  <Link href="/contact" onFocus={() => setActiveMenu(null)}>
+                  <Link href="/contact" prefetch={true} onFocus={() => setActiveMenu(null)}>
                     Contact Us
                   </Link>
                 </Button>

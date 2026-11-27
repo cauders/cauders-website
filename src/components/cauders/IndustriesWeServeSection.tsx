@@ -56,10 +56,30 @@ const industriesList: IndustryItem[] = [
 export default function IndustriesWeServeSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [displayIndex, setDisplayIndex] = useState(0);
+  const [phase, setPhase] = useState<'in' | 'out'>('in');
   const [isPaused, setIsPaused] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const dragStartY = useRef<number | null>(null);
   const total = industriesList.length;
+
+  useEffect(() => {
+    if (activeIndex === displayIndex) {
+      setPhase('in');
+      return;
+    }
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayIndex(activeIndex);
+      setPhase('in');
+      return;
+    }
+    setPhase('out');
+    const timer = setTimeout(() => {
+      setDisplayIndex(activeIndex);
+      setPhase('in');
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [activeIndex, displayIndex]);
 
   const nextIndustry = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % total);
@@ -68,6 +88,17 @@ export default function IndustriesWeServeSection() {
   const prevIndustry = useCallback(() => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
+
+  useEffect(() => {
+    const preloaded: HTMLImageElement[] = industriesList.map((item) => {
+      const img = new window.Image();
+      img.src = item.icon;
+      return img;
+    });
+    return () => {
+      preloaded.length = 0;
+    };
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -87,7 +118,7 @@ export default function IndustriesWeServeSection() {
     }
     const timer = setInterval(() => {
       nextIndustry();
-    }, 3400);
+    }, 2400);
     return () => clearInterval(timer);
   }, [isPaused, isInView, nextIndustry]);
 
@@ -114,7 +145,7 @@ export default function IndustriesWeServeSection() {
   const prevIdx = (activeIndex - 1 + total) % total;
   const nextIdx = (activeIndex + 1) % total;
 
-  const currentItem = industriesList[activeIndex];
+  const displayItem = industriesList[displayIndex];
   const prevItem = industriesList[prevIdx];
   const nextItem = industriesList[nextIdx];
 
@@ -161,15 +192,17 @@ export default function IndustriesWeServeSection() {
               <div className="flex items-center gap-6 sm:gap-7">
                 <div className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center self-center relative">
                   <div
-                    key={currentItem.id}
-                    className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center animate-in fade-in zoom-in-90 duration-200"
+                    className={`relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center transition-all duration-150 ease-out transform-gpu ${
+                      phase === 'in' ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
+                    }`}
                   >
                     <Image
-                      src={currentItem.icon}
-                      alt={currentItem.name}
+                      src={displayItem.icon}
+                      alt={displayItem.name}
                       fill
                       sizes="56px"
                       className="object-contain"
+                      unoptimized
                     />
                   </div>
                 </div>
@@ -184,12 +217,16 @@ export default function IndustriesWeServeSection() {
                   </button>
 
                   <div className="relative py-3 sm:py-3.5 border-y border-[#003431]/15 w-full">
-                    <div key={currentItem.id} className="animate-in fade-in duration-200">
+                    <div
+                      className={`transition-all duration-150 ease-out transform-gpu ${
+                        phase === 'in' ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5'
+                      }`}
+                    >
                       <Link
-                        href={currentItem.slug}
+                        href={displayItem.slug}
                         className="block text-xl sm:text-2xl font-headline font-semibold text-foreground tracking-tight hover:text-darkTeal transition-colors"
                       >
-                        {currentItem.name}
+                        {displayItem.name}
                       </Link>
                     </div>
                   </div>

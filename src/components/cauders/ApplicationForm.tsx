@@ -142,10 +142,31 @@ function ApplicationFormContent() {
     }
   }
 
-  const positionOptions = jobOpenings.map((job) => ({
-    label: job.title,
-    value: job.title,
-  }));
+  const positionOptions = [
+    ...jobOpenings.map((job) => ({
+      label: job.title,
+      value: job.title,
+    })),
+    { label: 'General Application / Other Role', value: 'General Application' },
+  ];
+
+  const applicationHighlights = [
+    {
+      title: "Show What You've Built",
+      description:
+        "We care most about real work. Share GitHub repositories, live projects, or architectural problems you've solved.",
+    },
+    {
+      title: 'Direct, Prompt Feedback',
+      description:
+        'We respect your time. Our team reviews every submission carefully and responds within a few business days.',
+    },
+    {
+      title: 'Transparent Process',
+      description:
+        'Clear next steps, practical technical conversations, and honest communication from first review to offer.',
+    },
+  ];
 
   return (
     <div className="relative overflow-hidden text-foreground">
@@ -162,30 +183,25 @@ function ApplicationFormContent() {
                 <SectionHeading
                   as="h1"
                   lines={[{ text: 'Join Our Team' }]}
-                  subheading="We are excited to learn more about you. Please fill out the form to apply for an open position at Cauders. Share your experience, skills, and what drives you to build the next generation of AI and software solutions."
+                  subheading="Share your background, portfolio, and the role you're interested in. Every application is reviewed directly by our engineering and hiring leads."
                   className="mb-2 md:mb-4 text-left"
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-y-8">
-                <ScrollFadeIn delay={100} className="flex flex-col gap-2">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-foreground" />
-                    <h2 className="text-base font-bold text-foreground">Tell us your story</h2>
-                  </div>
-                  <p className="text-sm text-foreground/80 leading-relaxed pl-5 font-light">
-                    We don&apos;t just look at resumes; we look at the people behind them. Show us your passion and projects.
-                  </p>
-                </ScrollFadeIn>
-                <ScrollFadeIn delay={200} className="flex flex-col gap-2">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-foreground" />
-                    <h2 className="text-base font-bold text-foreground">Fast feedback</h2>
-                  </div>
-                  <p className="text-sm text-foreground/80 leading-relaxed pl-5 font-light">
-                    We respect your time. Our hiring team reviews applications promptly and keeps you updated.
-                  </p>
-                </ScrollFadeIn>
+              <div className="grid grid-cols-1 gap-y-7">
+                {applicationHighlights.map((item, idx) => (
+                  <ScrollFadeIn key={item.title} delay={(idx + 1) * 100} className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
+                      <h2 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
+                        {item.title}
+                      </h2>
+                    </div>
+                    <p className="text-sm text-foreground/75 leading-relaxed pl-[22px] font-normal max-w-md">
+                      {item.description}
+                    </p>
+                  </ScrollFadeIn>
+                ))}
               </div>
             </div>
 
@@ -280,7 +296,7 @@ function ApplicationFormContent() {
                             <FormLabel className="text-white font-normal">Cover Message</FormLabel>
                             <FormControl>
                               <CustomTextarea
-                                placeholder="Tell us why you'd be a great fit for this role..."
+                                placeholder="Briefly share your relevant experience, key projects, and what draws you to this role..."
                                 {...field}
                               />
                             </FormControl>

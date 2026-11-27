@@ -59,7 +59,7 @@ const engagementModels: EngagementModel[] = [
       'Applied AI & Machine Learning Engineers',
     ],
     slaHighlights: [
-      'Guaranteed 4+ hours daily US / UK timezone overlap',
+      'Guaranteed 4+ hours daily timezone overlap',
       'Senior engineers embedded directly into your Slack & Jira',
       'Strict 90%+ test coverage & automated CI/CD',
     ],
@@ -95,17 +95,17 @@ export default function EngagementModelsSection() {
   return (
     <ZincGradientContainer className="py-14 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[95rem] mx-auto">
-        <div className="flex flex-col items-center justify-center text-center max-w-4xl mx-auto mb-9 sm:mb-12">
+        <div className="flex flex-col items-center justify-center text-center max-w-5xl mx-auto mb-9 sm:mb-12">
           <ScrollFadeIn>
             <ArrowBadge
               href="/services"
-              text="Engagement Models & SLAs"
+              text="Engagement Models"
               variant="white"
               className="mb-2 md:mb-3"
             />
           </ScrollFadeIn>
           <StandardizedHeading
-            lines={['Predictable Delivery,', '<span class="text-cyan-gradient font-medium inline-block">Flexible Engagement</span>']}
+            lines={['Predictable Delivery, Flexible Engagement']}
             className="text-center font-medium !text-white"
           />
           <p className="mt-3 text-xs sm:text-sm md:text-base text-white/80 max-w-2xl font-light leading-relaxed">
@@ -191,70 +191,70 @@ export default function EngagementModelsSection() {
 
         {/* Enterprise Operational SLAs & Engineering Standards Strip */}
         <ScrollFadeIn delay={220}>
-          <div className="mt-10 sm:mt-12 rounded-3xl p-6 sm:p-8 bg-black/30 border border-primary/30 backdrop-blur-md">
+          <div className="mt-6 lg:mt-7 rounded-3xl p-6 sm:p-8 bg-black/[0.14] border-[0.5px] border-primary/40 hover:border-primary/90 hover:bg-black/[0.20] backdrop-blur-[20px] transition-all duration-300 shadow-none overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-5 border-b border-white/15">
               <div>
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-primary block mb-1">
+                <span className="text-xs sm:text-sm font-medium text-primary block mb-1">
                   Operational Standards
                 </span>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
                   Enterprise Service Level Agreements &amp; Governance
                 </h3>
               </div>
-              <span className="text-xs text-white/70 font-mono shrink-0">
+              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium text-white/85 bg-white/[0.08] border border-white/15 shrink-0 self-start md:self-center">
                 Guaranteed across all engagements
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
               {/* SLA 1 */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-sm font-semibold text-white">100% IP &amp; Code Ownership</h4>
+              <div className="flex flex-col">
+                <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
+                  <ShieldCheck className="w-4 h-4" />
                 </div>
-                <p className="text-xs text-white/75 leading-relaxed pl-10">
+                <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
+                  100% IP &amp; Code Ownership
+                </h4>
+                <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
                   All source code, Docker configs, CI/CD pipelines, and infrastructure scripts transfer directly to your organization upon milestone sign-off. Zero vendor lock-in.
                 </p>
               </div>
 
               {/* SLA 2 */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-sm font-semibold text-white">Guaranteed Timezone Overlap</h4>
+              <div className="flex flex-col">
+                <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
+                  <Clock className="w-4 h-4" />
                 </div>
-                <p className="text-xs text-white/75 leading-relaxed pl-10">
-                  Guaranteed minimum 4 hours daily synchronous overlap with US (EST/PST) and UK/European business hours for standups and architecture reviews.
+                <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
+                  Guaranteed Timezone Overlap
+                </h4>
+                <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
+                  Guaranteed minimum 4 hours daily synchronous overlap with your team&apos;s business hours for standups and architecture reviews.
                 </p>
               </div>
 
               {/* SLA 3 */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-sm font-semibold text-white">30-Day Defect Warranty</h4>
+              <div className="flex flex-col">
+                <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
+                  <CheckCircle2 className="w-4 h-4" />
                 </div>
-                <p className="text-xs text-white/75 leading-relaxed pl-10">
+                <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
+                  30-Day Defect Warranty
+                </h4>
+                <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
                   Every release is backed by a 30-day post-handover warranty. Any discovered bugs or regressions are resolved promptly at zero cost.
                 </p>
               </div>
 
               {/* SLA 4 */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <Lock className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-sm font-semibold text-white">Security &amp; Bilateral NDAs</h4>
+              <div className="flex flex-col">
+                <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
+                  <Lock className="w-4 h-4" />
                 </div>
-                <p className="text-xs text-white/75 leading-relaxed pl-10">
+                <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
+                  Security &amp; Bilateral NDAs
+                </h4>
+                <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
                   OWASP Top 10 remediation, encrypted data stores, SOC-2 readiness protocols, and mutual NDAs executed prior to technical architecture disclosure.
                 </p>
               </div>

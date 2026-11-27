@@ -25,7 +25,7 @@ export default function GetAQuote({
   containerMaxWidth = 'max-w-[95rem]',
   contentMaxWidth = 'max-w-4xl',
   headingMaxWidth,
-  subheadingMaxWidth = 'max-w-2xl',
+  subheadingMaxWidth = 'max-w-[470px]',
 }: GetAQuoteProps) {
   const headingLines =
     lines ||

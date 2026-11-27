@@ -768,7 +768,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
     imageUrl: 'https://plus.unsplash.com/premium_photo-1661281412140-dfb328ae967b?auto=format&fit=crop&q=80&w=1200',
  heading: 'Scalable Cloud-Based Products',
  paragraphs: [
- 'Building a successful SaaS product requires more than just good code—it demands a robust multi-tenant architecture, seamless billing integrations, and uncompromising security.',
+ 'Building a successful SaaS product requires more than just good code; it demands a robust multi-tenant architecture, seamless billing integrations, and uncompromising security.',
  'We help businesses bring their SaaS concepts to life, migrating on-premise solutions to the cloud and building scalable platforms designed for rapid user growth.'
  ],
  points: [
@@ -2089,7 +2089,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
       imageUrl: 'https://images.unsplash.com/photo-1666886573531-48d2e3c2b684?auto=format&fit=crop&q=80&w=1200',
       heading: 'Strategic AI Consulting',
  paragraphs: [
- 'Adopting Artificial Intelligence is no longer a luxury—it is a necessity. However, successful AI implementation requires more than just deploying the latest model. It demands a strategic approach that aligns technology with business objectives, identifies the most impactful use cases, and mitigates risks.',
+ 'Adopting Artificial Intelligence is no longer a luxury; it is a necessity. However, successful AI implementation requires more than just deploying the latest model. It demands a strategic approach that aligns technology with business objectives, identifies the most impactful use cases, and mitigates risks.',
  'At Cauders, we help organizations cut through the hype. Our AI experts collaborate closely with your leadership teams to assess your readiness, map out technical requirements, and develop a phased roadmap for AI integration that delivers measurable ROI.'
  ],
  points: [
@@ -2930,7 +2930,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  },
  {
  question: "How do we measure the success of an automation initiative?",
- answer: "We establish clear KPIs before development begins—such as hours saved, error rate reduction, and improved processing speeds—to guarantee measurable and objective ROI."
+ answer: "We establish clear KPIs before development begins, such as hours saved, error rate reduction, and improved processing speeds, to guarantee measurable and objective ROI."
  },
  {
  question: "Can AI automation handle unstructured data like PDFs or emails?",

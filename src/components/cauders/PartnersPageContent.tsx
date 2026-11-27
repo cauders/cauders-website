@@ -26,29 +26,37 @@ const processSteps: PartnerProcessStep[] = [
     number: '01',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728804/Target_Streamline_Core_zi3exq.png',
     title: 'Apply Online',
-    description: 'Fill out the form below and tell us about your market and the partnership model you want to explore.',
-    meansForYou: 'Quick submission of your agency background and the collaboration model you want to pursue.',
+    description:
+      'Submit the partnership form below with your target market, client profile, and the collaboration model you want to explore.',
+    meansForYou:
+      'Your inquiry reaches our partnerships team directly, with a guaranteed response within two business days.',
   },
   {
     number: '02',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728810/Graph-Document-Infected-Report_Streamline_Covid_hf4rd5.png',
     title: "Let's Connect",
-    description: 'We schedule a discovery call to align on commercial structure, scope boundaries, and working terms.',
-    meansForYou: 'Direct call to align on commercial terms, scope boundaries, and confidentiality.',
+    description:
+      'We hold an executive discovery call to align on commercial structure, delivery boundaries, and engagement workflows.',
+    meansForYou:
+      'Clear partner pricing, defined scope ownership, and mutual confidentiality established before any pitch.',
   },
   {
     number: '03',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728803/Desktop-Code_Streamline_Core_sps9gq.png',
     title: 'Enablement',
-    description: 'We equip your team with technical collateral, co-branded architecture proposals, and access to lead engineers.',
-    meansForYou: 'Immediate access to technical documentation, co-branded collateral, and lead engineers.',
+    description:
+      'We equip your account team with architecture proposals, capability decks, and direct access to our senior engineering leads.',
+    meansForYou:
+      'Everything you need to scope, estimate, and win complex technical deals with confidence under your brand.',
   },
   {
     number: '04',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728812/Shield-Check_Streamline_Core_daxhoa.png',
     title: 'Scale & Deliver',
-    description: 'You manage client relationships and close opportunities while our engineering teams design, build, and ship.',
-    meansForYou: 'Scalable engineering delivery under NDA while you retain full client relationship ownership.',
+    description:
+      'You lead client relationships and close opportunities while our dedicated engineering pods architect, build, and deploy.',
+    meansForYou:
+      'Predictable, NDA-backed delivery capacity that scales on demand while you retain full client ownership.',
   },
 ];
 
@@ -189,7 +197,7 @@ export default function PartnersPageContent() {
             </h1>
 
             <p className={`mt-6 md:mt-8 ${typography.bodyLarge} text-white w-[95%] max-w-[40rem] font-light leading-relaxed`}>
-              Sell, white-label, or refer. You bring the clients, relationships, and vision — Cauders handles full-lifecycle engineering, architecture, and deployment.
+              Sell, white-label, or refer. You bring the clients, relationships, and vision, and Cauders handles full-lifecycle engineering, architecture, and deployment.
             </p>
 
             <div className="mt-8 md:mt-12 flex flex-wrap items-center gap-4">
@@ -357,20 +365,21 @@ export default function PartnersPageContent() {
       {/* 4. Process Steps (How It Works) */}
       <section id="how-it-works" className="py-20 lg:py-24 relative z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
             <ArrowBadge href="#how-it-works" text="Simple Process" variant="black" className="mb-4" />
             <SectionHeading
               align="center"
               lines={['How Our <span class="text-cyan-gradient font-medium inline-block">Partnership Works</span>']}
-              subheading="From your initial inquiry to delivering products, our onboarding process is transparent, structured, and fast."
+              subheading="From initial inquiry to active client delivery, our partner onboarding is structured, transparent, and built for speed."
+              subheadingMaxWidth="max-w-2xl"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
             {processSteps.map((step, idx) => (
               <ScrollFadeIn key={step.number} delay={idx * 100} className="h-full">
-                <div className="group relative rounded-3xl bg-white text-zinc-900 border border-zinc-200/80 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.08)] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
-                  <div className="p-6 sm:p-7 pb-4 sm:pb-5">
+                <div className="group relative rounded-3xl bg-white text-zinc-900 border border-zinc-200/80 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
+                  <div className="p-6 sm:p-8 pb-5 sm:pb-6">
                     <div className="flex items-center justify-between mb-4 sm:mb-5">
                       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-darkTeal flex items-center justify-center shadow-md flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
                         <Image
@@ -397,7 +406,7 @@ export default function PartnersPageContent() {
                     </p>
                   </div>
 
-                  <div className="bg-[#F8FAF9] border-t border-zinc-100 px-6 sm:px-7 py-4 sm:py-5">
+                  <div className="bg-[#F8FAF9] border-t border-zinc-100 px-6 sm:px-8 py-4 sm:py-5">
                     <span className="block text-xs font-headline font-semibold text-darkTeal mb-1 tracking-wide">
                       What this means for you:
                     </span>
@@ -428,18 +437,41 @@ export default function PartnersPageContent() {
                   subheading="Submit your details below. Our partnerships team will review your information and reach out within 2 business days to schedule an introduction."
                 />
 
-                <div className="mt-8 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <span className="text-sm text-foreground/80 font-medium">Direct access to technical leads and architects</span>
+                <div className="mt-8 grid grid-cols-1 gap-y-7">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
+                      <h3 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
+                        Direct Technical Access
+                      </h3>
+                    </div>
+                    <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
+                      Work directly with our senior engineering leads and solutions architects from initial scoping through delivery.
+                    </p>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <span className="text-sm text-foreground/80 font-medium">Transparent commercial terms &amp; clear scope ownership</span>
+
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
+                      <h3 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
+                        Transparent Commercial Terms
+                      </h3>
+                    </div>
+                    <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
+                      Clear partner pricing, defined scope ownership, and mutual NDA protection agreed upfront on every engagement.
+                    </p>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <span className="text-sm text-foreground/80 font-medium">Fast pre-sales support and technical proposals</span>
+
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
+                      <h3 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
+                        Rapid Pre-Sales Support
+                      </h3>
+                    </div>
+                    <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
+                      Fast turnaround on technical architecture proposals, effort estimates, and capability decks to help you close deals.
+                    </p>
                   </div>
                 </div>
               </ScrollFadeIn>

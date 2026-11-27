@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/',
   ogImage:
     'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1792672841/cauders_dark_teal_hero_background_n7pfpw.png',
-  ogAlt: 'Cauders — AI, Automation & Software Solutions',
+  ogAlt: 'Cauders | AI, Automation & Software Solutions',
 });
 
 export default function Home() {

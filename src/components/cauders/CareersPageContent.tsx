@@ -22,24 +22,43 @@ import { typography } from '@/lib/typography';
 const benefits = [
   {
     icon: TrendingUp,
-    title: 'Meaningful Work',
-    subheading: 'Make a Real Impact',
-    description: "Contribute to projects that have a real impact on our clients' success and shape the future of digital interaction.",
+    title: 'Production Impact',
+    subheading: 'Real Systems at Scale',
+    description: 'Ship mission-critical platforms, APIs, and AI workflows used by enterprise clients globally.',
     imageUrl: placeholderImages.expertise.imageUrl,
   },
   {
     icon: Briefcase,
-    title: 'Continuous Learning',
-    subheading: 'Grow With Us',
-    description: 'We support your growth with access to the latest technologies, courses, and conferences.',
+    title: 'Continuous Growth',
+    subheading: 'Sharpen Your Craft',
+    description: 'Advance faster through architecture reviews, mentorship, and sponsored certifications.',
     imageUrl: placeholderImages.innovation.imageUrl,
   },
   {
     icon: Puzzle,
-    title: 'Flexible Culture',
-    subheading: 'Work-Life Balance',
-    description: 'Enjoy a healthy work-life balance with flexible hours and remote work opportunities.',
+    title: 'Sustainable Pace',
+    subheading: 'Balanced Culture',
+    description: 'Focus on deep engineering work with flexible hours, clear scope, and respect for your time.',
     imageUrl: placeholderImages.vision.imageUrl,
+  },
+];
+
+const cultureHighlights = [
+  {
+    title: 'Direct Ownership',
+    description: 'Architect and ship production systems end to end without layers of bureaucracy.',
+  },
+  {
+    title: 'Senior Mentorship',
+    description: 'Collaborate daily with staff engineers and technical architects on complex systems.',
+  },
+  {
+    title: 'High-Trust Autonomy',
+    description: 'Focused deep-work culture with flexible hours and clear accountability over outcomes.',
+  },
+  {
+    title: 'Global Enterprise Impact',
+    description: 'Build mission-critical AI, cloud, and software platforms for enterprise clients worldwide.',
   },
 ];
 
@@ -48,25 +67,25 @@ const hiringSteps = [
     icon: Send,
     number: '01',
     title: 'Apply',
-    description: 'Browse our openings and submit your application. We review every single one.',
+    description: 'Submit your resume and portfolio or GitHub. An engineering lead reviews every application directly.',
   },
   {
     icon: FileText,
     number: '02',
-    title: 'Evaluate',
-    description: 'Our team carefully matches your skills and experience with the right opportunity.',
+    title: 'Intro Call',
+    description: 'A brief 20-minute conversation to align on your background, role expectations, and team fit.',
   },
   {
     icon: UserCheck,
     number: '03',
-    title: 'Connect',
-    description: 'A conversational interview to understand your aspirations and showcase your potential.',
+    title: 'Technical Review',
+    description: 'A practical architecture and code discussion focused on real problems, with no trick whiteboard puzzles.',
   },
   {
     icon: Handshake,
     number: '04',
-    title: 'Welcome',
-    description: 'A thoughtful onboarding experience to set you up for a strong start.',
+    title: 'Offer & Onboarding',
+    description: 'Clear offer terms followed by structured onboarding so you ship meaningful work in your first week.',
   },
 ];
 
@@ -105,20 +124,20 @@ export default function CareersPageContent() {
 
             <h1 className="tracking-tight text-white mt-4 font-headline lg:leading-[1.1]">
               <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.1] md:leading-[1.1] lg:leading-[1.1]">
-                Where Ambition
+                Where Engineering
               </span>
               <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.1] md:leading-[1.1] lg:leading-[1.1]">
-                Meets Future,
+                Meets Ownership,
               </span>
               <span className={`block mt-2 md:mt-4 ${typography.headingMain}`}>
                 <span className="text-cyan-radial bg-clip-text text-transparent block leading-tight md:leading-tight lg:leading-tight drop-shadow-sm">
-                  And Opportunity Unfolds.
+                  And Real Systems Ship.
                 </span>
               </span>
             </h1>
 
             <p className={`mt-6 md:mt-8 ${typography.bodyLarge} text-white w-[95%] max-w-[40rem] font-light leading-relaxed`}>
-              We are shaping the future of digital platforms, AI systems, and automated workflows. We are looking for relentless builders and innovators to build it with us.
+              We engineer production software, cloud platforms, and applied AI systems for global enterprises. We are looking for thoughtful engineers and designers who care deeply about craft and outcomes.
             </p>
 
             <div className="mt-8 md:mt-12 flex flex-wrap items-center gap-4">
@@ -153,12 +172,28 @@ export default function CareersPageContent() {
                     lines={[
                       'Built for People <span class="text-cyan-gradient font-medium inline-block">Who Build</span>',
                     ]}
-                    subheading="Designers, engineers, strategists, and dreamers. If you are driven by purpose and energized by innovation, you have found your people. At Cauders, every voice shapes the product, and every idea gets a seat at the table."
+                    subheading="Engineers, architects, and designers who take pride in shipping reliable software. At Cauders, small senior-led teams own the architecture, the code quality, and the client outcome, with a direct voice in technical decisions."
                   />
-                  <div className="space-y-4 mt-6">
-                    <p className="text-base lg:text-lg text-foreground/80 leading-relaxed font-light">
-                      Whether you are a seasoned professional seeking your next defining chapter or a fresh graduate ready to make your mark, we provide the platform, mentorship, and high-trust autonomy to help you do the most meaningful work of your career.
+                  <div className="space-y-4 mt-4">
+                    <p className="text-sm md:text-base text-foreground/75 leading-relaxed font-normal">
+                      Whether you are an experienced engineer tackling distributed systems or an early-career builder sharpening your craft, you will work on production client platforms alongside people who hold the bar high.
                     </p>
+                  </div>
+
+                  <div className="mt-7 pt-6 border-t border-border/40 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                    {cultureHighlights.map((item) => (
+                      <div key={item.title} className="flex flex-col gap-1">
+                        <div className="flex items-center gap-3">
+                          <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
+                          <h3 className="font-headline font-semibold text-sm sm:text-base text-foreground tracking-tight">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <p className="text-xs sm:text-sm text-foreground/75 pl-[22px] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </ScrollFadeIn>
               </div>
@@ -190,9 +225,10 @@ export default function CareersPageContent() {
                 <SectionHeading
                   align="center"
                   lines={[
-                    'Why You Will Love <span class="text-cyan-gradient font-medium inline-block">Working Here</span>',
+                    'Why Engineers <span class="text-cyan-gradient font-medium inline-block">Choose Cauders</span>',
                   ]}
-                  subheading="A culture designed around rapid growth, genuine ownership, and high-impact digital initiatives."
+                  subheading="An engineering culture built around technical ownership, continuous growth, and production impact."
+                  subheadingMaxWidth="max-w-2xl"
                 />
               </div>
             </div>
@@ -229,7 +265,7 @@ export default function CareersPageContent() {
                         lines={['Your Path to Cauders']}
                         headingClassName="!text-white"
                         subheadingClassName="!text-white/90"
-                        subheading="A streamlined, transparent process designed with respect for your time. From first application to your first sprint, we keep communication direct and prompt."
+                        subheading="A structured, transparent process built with respect for your time, with direct feedback at every stage from application to your first sprint."
                       />
                     </div>
                   </ScrollFadeIn>
@@ -267,7 +303,7 @@ export default function CareersPageContent() {
                   lines={[
                     "Explore <span class=\"text-cyan-gradient font-medium inline-block\">What's Open</span>",
                   ]}
-                  subheading="Discover your next challenge and grow with us. We are constantly searching for curious minds and passionate software engineers."
+                  subheading="Explore open roles across engineering, cloud, AI, and design. Don't see an exact fit? Submit a general application with your portfolio; we always make room for strong builders."
                 />
               </div>
 
@@ -284,10 +320,13 @@ export default function CareersPageContent() {
                           <h3 className="text-heading-section font-headline font-medium text-foreground group-hover:text-darkTeal transition-colors">
                             {job.title}
                           </h3>
-                          <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-medium tracking-wide rounded-full px-3">
+                          <Badge variant="outline" className="bg-darkTeal/10 text-darkTeal border-darkTeal/20 dark:bg-primary/15 dark:text-primary dark:border-primary/25 font-medium tracking-wide rounded-full px-3">
                             {job.type}
                           </Badge>
                         </div>
+                        <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed max-w-2xl">
+                          {job.description}
+                        </p>
                         <div className="flex flex-wrap items-center gap-4 md:gap-6 text-sm text-foreground/80">
                           <span className="flex items-center gap-1.5">
                             <MapPin className="w-4 h-4 text-foreground/60" aria-hidden="true" /> {job.location}
@@ -322,10 +361,10 @@ export default function CareersPageContent() {
                 <div className="relative z-10">
                   <SectionHeading
                     align="center"
-                    lines={['Ready To Push Boundaries?']}
+                    lines={['Ready To Build With Us?']}
                     headingClassName="!text-white text-3xl sm:text-4xl md:text-5xl"
                     subheadingClassName="!text-white/90 max-w-2xl mx-auto"
-                    subheading="Are you ready to explore new frontiers of technology and applied AI? Let's build something extraordinary together."
+                    subheading="Enter your email to start an application, whether you're applying for an open role or introducing yourself for upcoming engineering positions."
                   />
                   <form onSubmit={handleCTASubmit} className="mt-8 md:mt-12 max-w-sm md:max-w-md mx-auto">
                     <SplitButton

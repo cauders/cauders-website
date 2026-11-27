@@ -415,7 +415,7 @@ export async function submitApplicationForm(formData: FormData) {
 
   const senderEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'info@cauders.com';
   const recipient = 'hr@cauders.com';
-  const subject = sanitizeHeader(`New Job Application: ${position} — ${name}`);
+  const subject = sanitizeHeader(`New Job Application: ${position} - ${name}`);
   const safeEmail = escapeHtml(email);
   const safePortfolio = portfolioUrl ? escapeHtml(portfolioUrl) : '';
 

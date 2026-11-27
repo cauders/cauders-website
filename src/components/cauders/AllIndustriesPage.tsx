@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -43,6 +43,11 @@ import {
   TrendingUp,
   Cpu,
   Workflow,
+  Server,
+  Users,
+  HeartPulse,
+  EyeOff,
+  Map,
   type LucideIcon,
 } from 'lucide-react';
 import DarkTealButton from './DarkTealButton';
@@ -82,6 +87,13 @@ const iconMap: Record<string, LucideIcon> = {
   trendingup: TrendingUp,
   cpu: Cpu,
   workflow: Workflow,
+  link: Link2,
+  wrench: Wrench,
+  server: Server,
+  users: Users,
+  heartpulse: HeartPulse,
+  eyeoff: EyeOff,
+  map: Map,
 };
 
 const getIndustryIcon = (name?: string): LucideIcon => {
@@ -219,22 +231,26 @@ const approachPillars = [
   {
     icon: Target,
     title: 'Start with the business problem',
-    description: 'Requirements, users, and constraints are defined before any solution is proposed.',
+    description:
+      'Requirements, users, and operational constraints are clearly defined with your team before any technical architecture is proposed.',
   },
   {
     icon: Link2,
     title: 'Connect to what you already run',
-    description: 'Software is built to work with your existing systems and workflows.',
+    description:
+      'Every solution is engineered to integrate reliably with your existing platforms, data pipelines, and day-to-day operational workflows.',
   },
   {
     icon: Wrench,
     title: 'Build to be maintained',
-    description: 'Documentation, handover, and support are part of the engagement.',
+    description:
+      'Clean architecture, thorough documentation, structured handover, and ongoing support are built into every engagement from day one.',
   },
   {
     icon: Handshake,
     title: 'Requirements Defined With You',
-    description: 'Regulatory, security, and data-handling requirements differ by sector and by organization. We identify them with you during discovery and build them into the design from the start.',
+    description:
+      'Sector-specific regulatory, security, and data-handling requirements are identified during discovery and engineered in from the start.',
   },
 ];
 
@@ -262,11 +278,51 @@ export default function AllIndustriesPage() {
   const isStickyRef = useRef<boolean>(false);
   const isHeaderHiddenRef = useRef<boolean>(false);
   const isTabSwitchingRef = useRef<boolean>(false);
+  const tabSwitchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scrollToTabContent = useCallback(() => {
+    if (bannerInnerRef.current && bannerInnerRef.current.offsetHeight > 0) {
+      bannerHeightRef.current = bannerInnerRef.current.offsetHeight;
+    }
+
+    const bannerTop = bannerPlaceholderRef.current
+      ? Math.round(bannerPlaceholderRef.current.getBoundingClientRect().top + window.scrollY)
+      : bannerTopRef.current;
+    bannerTopRef.current = bannerTop;
+
+    isTabSwitchingRef.current = true;
+    isHeaderHiddenRef.current = true;
+    setIsHeaderHidden(true);
+    window.dispatchEvent(new CustomEvent('header-visibility-change', { detail: { hide: true } }));
+
+    window.scrollTo({
+      top: bannerTop + 2,
+      behavior: 'smooth',
+    });
+
+    if (tabSwitchTimerRef.current) {
+      clearTimeout(tabSwitchTimerRef.current);
+    }
+    tabSwitchTimerRef.current = setTimeout(() => {
+      isTabSwitchingRef.current = false;
+    }, 700);
+  }, []);
+
+  const handleTabChange = useCallback(
+    (slug: string) => {
+      setActiveTab(slug);
+      window.history.replaceState(null, '', `/industries#${slug}`);
+      scrollToTabContent();
+    },
+    [scrollToTabContent]
+  );
 
   useEffect(() => {
     const updateMeasurements = () => {
       if (bannerPlaceholderRef.current) {
-        bannerTopRef.current = bannerPlaceholderRef.current.offsetTop;
+        bannerTopRef.current = Math.round(
+          bannerPlaceholderRef.current.getBoundingClientRect().top + window.scrollY
+        );
       }
       if (bannerInnerRef.current && bannerInnerRef.current.offsetHeight > 0) {
         bannerHeightRef.current = bannerInnerRef.current.offsetHeight;
@@ -279,6 +335,8 @@ export default function AllIndustriesPage() {
   }, []);
 
   useEffect(() => {
+    let hashScrollTimer: ReturnType<typeof setTimeout> | null = null;
+
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
       if (hash) {
@@ -294,21 +352,33 @@ export default function AllIndustriesPage() {
         const match = industryList.find((i) => i.slug === targetSlug || i.id === targetSlug);
         if (match) {
           setActiveTab(match.slug);
-          setTimeout(() => {
-            const bannerTop = bannerPlaceholderRef.current?.offsetTop || bannerTopRef.current;
-            window.scrollTo({
-              top: bannerTop + 2,
-              behavior: 'smooth',
-            });
+          if (hashScrollTimer) clearTimeout(hashScrollTimer);
+          hashScrollTimer = setTimeout(() => {
+            scrollToTabContent();
           }, 150);
         }
       }
     };
 
+    const handleTabSelectEvent = (e: Event) => {
+      const slug = (e as CustomEvent<{ slug?: string }>).detail?.slug;
+      if (!slug) return;
+      const match = industryList.find((i) => i.slug === slug || i.id === slug);
+      if (match) {
+        handleTabChange(match.slug);
+      }
+    };
+
     handleHash();
     window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
+    window.addEventListener('industry-tab-select', handleTabSelectEvent);
+    return () => {
+      if (hashScrollTimer) clearTimeout(hashScrollTimer);
+      if (tabSwitchTimerRef.current) clearTimeout(tabSwitchTimerRef.current);
+      window.removeEventListener('hashchange', handleHash);
+      window.removeEventListener('industry-tab-select', handleTabSelectEvent);
+    };
+  }, [scrollToTabContent, handleTabChange]);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -321,11 +391,6 @@ export default function AllIndustriesPage() {
       requestAnimationFrame(() => {
         rafPending = false;
 
-        if (isTabSwitchingRef.current) {
-          lastY = window.scrollY;
-          return;
-        }
-
         const currentY = window.scrollY;
         const delta = currentY - lastY;
         const bannerTop = bannerTopRef.current;
@@ -334,6 +399,11 @@ export default function AllIndustriesPage() {
         if (pastBanner !== isStickyRef.current) {
           isStickyRef.current = pastBanner;
           setIsSticky(pastBanner);
+        }
+
+        if (isTabSwitchingRef.current) {
+          lastY = currentY;
+          return;
         }
 
         if (currentY <= 60) {
@@ -368,29 +438,6 @@ export default function AllIndustriesPage() {
       window.dispatchEvent(new CustomEvent('header-visibility-change', { detail: { hide: false } }));
     };
   }, []);
-
-  const handleTabChange = (slug: string) => {
-    setActiveTab(slug);
-    window.history.replaceState(null, '', `/industries#${slug}`);
-
-    isTabSwitchingRef.current = true;
-    isHeaderHiddenRef.current = true;
-    setIsHeaderHidden(true);
-    window.dispatchEvent(new CustomEvent('header-visibility-change', { detail: { hide: true } }));
-
-    const bannerTop = bannerPlaceholderRef.current?.offsetTop || bannerTopRef.current;
-    bannerTopRef.current = bannerTop;
-    if (window.scrollY > bannerTop) {
-      window.scrollTo({
-        top: bannerTop + 2,
-        behavior: 'smooth',
-      });
-    }
-
-    setTimeout(() => {
-      isTabSwitchingRef.current = false;
-    }, 600);
-  };
 
   return (
     <div className="min-h-screen bg-transparent selection:bg-[#8CEAE5]/30">
@@ -739,7 +786,7 @@ export default function AllIndustriesPage() {
                 {/* Challenges Tackled */}
                 {detail.challenges?.items && detail.challenges.items.length > 0 && (
                   <div className="mb-16 sm:mb-20">
-                    <div className="flex flex-col items-center justify-center text-center max-w-5xl lg:max-w-6xl mx-auto mb-12 sm:mb-16">
+                    <div className="flex flex-col items-center justify-center text-center max-w-5xl lg:max-w-6xl mx-auto mb-10 sm:mb-14">
                       <ScrollFadeIn>
                         <ArrowBadge text="Industry Complexities" variant="black" className="mb-3 md:mb-4" />
                       </ScrollFadeIn>
@@ -750,27 +797,27 @@ export default function AllIndustriesPage() {
                         subheading={detail.challenges.intro}
                         align="center"
                         className="text-center"
-                        subheadingMaxWidth="max-w-4xl lg:max-w-5xl"
+                        subheadingMaxWidth="max-w-2xl"
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                    <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-6 lg:gap-7 items-stretch">
                       {detail.challenges.items.slice(0, 3).map((ch, cIdx) => {
                         const IconComponent = getIndustryIcon(ch.icon);
                         return (
                           <ScrollFadeIn key={cIdx} delay={cIdx * 80} className="h-full">
-                            <div className="group relative rounded-3xl bg-card border-0 flex flex-col justify-between shadow-smooth-lift hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
-                              <div className="p-6 sm:p-7 pb-4 sm:pb-5">
+                            <div className="group relative rounded-3xl bg-white dark:bg-card border border-border/40 flex flex-col justify-between shadow-smooth-lift hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
+                              <div className="p-6 sm:p-7 pb-6 sm:pb-7">
                                 <div className="flex items-center justify-between mb-4 sm:mb-5">
                                   <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-darkTeal flex items-center justify-center shadow-md flex-shrink-0 transition-transform duration-300 group-hover:scale-105 text-white">
                                     <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 text-white" strokeWidth={1.75} />
                                   </div>
-                                  <span className="font-headline font-medium text-4xl sm:text-5xl lg:text-6xl text-zinc-300 dark:text-zinc-600 select-none tracking-tight">
+                                  <span className="font-headline font-medium text-4xl sm:text-5xl text-zinc-300 dark:text-zinc-600 select-none tracking-tight">
                                     {String(cIdx + 1).padStart(2, '0')}
                                   </span>
                                 </div>
 
-                                <h3 className="text-xl sm:text-2xl font-headline font-semibold text-foreground tracking-tight mb-2 sm:mb-2.5 group-hover:text-darkTeal dark:group-hover:text-[#8CEAE5] transition-colors leading-snug">
+                                <h3 className="text-lg sm:text-xl font-headline font-semibold text-foreground tracking-tight mb-2 sm:mb-2.5 group-hover:text-darkTeal dark:group-hover:text-[#8CEAE5] transition-colors leading-snug">
                                   {ch.title}
                                 </h3>
 
@@ -831,47 +878,52 @@ export default function AllIndustriesPage() {
 
         {/* 4. OUR APPROACH */}
         <section id="approach" className="relative z-10 max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
-          <div className="flex flex-col items-center justify-center text-center max-w-4xl mx-auto mb-12 sm:mb-16">
-            <ScrollFadeIn>
-              <ArrowBadge href="#approach" text="Engineering Discipline" variant="black" className="mb-3 md:mb-4" />
-            </ScrollFadeIn>
-            <SectionHeading
-              lines={[
-                'One Engineering Approach <span class="text-cyan-gradient font-medium inline-block">Across Sectors</span>',
-              ]}
-              subheading="Whatever the sector, every engagement follows the same discipline: clarity on goals, interoperability with existing tech, and systems engineered to be maintained."
-              align="center"
-              className="text-center"
-              subheadingMaxWidth="max-w-3xl"
-            />
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] gap-10 lg:gap-12 xl:gap-14 items-start">
+            <div className="flex flex-col items-start text-left lg:sticky lg:top-32 h-fit">
+              <ScrollFadeIn>
+                <ArrowBadge href="#approach" text="Engineering Discipline" variant="black" className="mb-3 md:mb-4" />
+              </ScrollFadeIn>
+              <SectionHeading
+                lines={[
+                  'One Engineering Approach',
+                  '<span class="text-cyan-gradient font-medium inline-block">Across Sectors</span>',
+                ]}
+                subheading="Whatever the sector, every engagement follows the same discipline: clarity on goals, interoperability with existing tech, and systems engineered to be maintained."
+                align="left"
+                className="mb-0"
+                subheadingMaxWidth="max-w-xl"
+              />
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {approachPillars.map((pillar, idx) => {
-              const PillarIcon = pillar.icon;
-              return (
-                <ScrollFadeIn key={idx} delay={idx * 75} className="h-full">
-                  <div className="group h-full flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-white dark:bg-card border border-border/40 shadow-[0_6px_25px_rgba(0,49,46,0.06)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-                    <div>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-12 h-12 rounded-2xl bg-[#003431]/5 dark:bg-white/5 border border-primary/20 flex items-center justify-center text-darkTeal dark:text-[#8CEAE5] group-hover:bg-darkTeal group-hover:text-white transition-colors duration-300 shadow-sm">
-                          <PillarIcon className="w-5 h-5" />
+            <div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-5 sm:gap-6 items-stretch">
+                {approachPillars.map((pillar, idx) => {
+                  const PillarIcon = pillar.icon;
+                  return (
+                    <ScrollFadeIn key={idx} delay={idx * 75} className="h-full">
+                      <div className="group relative rounded-3xl bg-white dark:bg-card border border-border/40 p-6 sm:p-7 flex flex-col justify-between shadow-smooth-lift hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
+                        <div>
+                          <div className="flex items-center justify-between mb-4 sm:mb-5">
+                            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-darkTeal flex items-center justify-center shadow-md flex-shrink-0 transition-transform duration-300 group-hover:scale-105 text-white">
+                              <PillarIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white" strokeWidth={1.75} />
+                            </div>
+                            <span className="font-headline font-medium text-4xl sm:text-5xl text-zinc-300 dark:text-zinc-600 select-none tracking-tight">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <h3 className="text-lg sm:text-xl font-headline font-semibold text-foreground tracking-tight mb-2 sm:mb-2.5 group-hover:text-darkTeal dark:group-hover:text-[#8CEAE5] transition-colors leading-snug">
+                            {pillar.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-normal">
+                            {pillar.description}
+                          </p>
                         </div>
-                        <span className="text-xs font-mono font-semibold text-muted-foreground">
-                          0{idx + 1}
-                        </span>
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold font-headline text-foreground tracking-tight mb-2.5 group-hover:text-darkTeal dark:group-hover:text-[#8CEAE5] transition-colors">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                </ScrollFadeIn>
-              );
-            })}
+                    </ScrollFadeIn>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
       </div>

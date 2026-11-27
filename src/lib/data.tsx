@@ -35,7 +35,7 @@ export const jobOpenings = [
  department: 'Engineering',
  level: 'Senior',
  type: 'Full-time',
- description: 'Lead the development of intelligent systems, from predictive models to generative AI integrations, for our enterprise clients.'
+ description: 'Architect and ship production AI systems, from LLM agents and RAG pipelines to predictive ML services, for enterprise clients.'
  },
  {
  title: 'Backend Developer',
@@ -43,7 +43,7 @@ export const jobOpenings = [
  department: 'Engineering',
  level: 'Mid-Level',
  type: 'Full-time',
- description: 'Architect and build scalable APIs, microservices, and server-side logic powering our web and mobile platforms.'
+ description: 'Design and build scalable APIs, distributed services, and reliable data layers powering enterprise web and mobile platforms.'
  },
  {
  title: 'Flutter Developer',
@@ -51,7 +51,7 @@ export const jobOpenings = [
  department: 'Engineering',
  level: 'Mid-Level',
  type: 'Full-time',
- description: 'Create high-quality, cross-platform mobile applications that deliver seamless experiences for our clients.'
+ description: 'Build reliable cross-platform iOS and Android applications in Flutter with clean state management and API integrations.'
  },
  {
  title: 'Frontend Developer',
@@ -59,7 +59,7 @@ export const jobOpenings = [
  department: 'Engineering',
  level: 'Mid-Level',
  type: 'Full-time',
- description: 'Build beautiful and performant user interfaces for our web applications using Next.js and React.'
+ description: 'Engineer responsive, high-performance web applications and design systems using React, Next.js, and TypeScript.'
  },
  {
  title: 'Junior DevOps Engineer',
@@ -67,7 +67,7 @@ export const jobOpenings = [
  department: 'DevOps',
  level: 'Junior',
  type: 'Full-time',
- description: 'Support our cloud infrastructure, CI/CD pipelines, and deployment workflows to keep our products running smoothly.'
+ description: 'Maintain cloud infrastructure, CI/CD pipelines, containerized deployments, and monitoring across AWS and GCP.'
  },
  {
  title: 'UI/UX Designer',
@@ -75,7 +75,7 @@ export const jobOpenings = [
  department: 'Design',
  level: 'Mid-Level',
  type: 'Contract',
- description: 'Craft intuitive and visually appealing interfaces for our web and mobile projects through user-centered design.'
+ description: 'Design clear, accessible user journeys, interactive prototypes, and scalable design systems for web and mobile platforms.'
  },
  {
  title: 'Intern - Software Engineering',
@@ -83,7 +83,7 @@ export const jobOpenings = [
  department: 'Engineering',
  level: 'Internship',
  type: 'Internship',
- description: 'Kickstart your career by working alongside experienced engineers on real-world projects across our technology stack.'
+ description: 'Work alongside senior engineers on production features, code reviews, and automated testing across our modern stack.'
  }
 ];
 
@@ -443,7 +443,7 @@ export const projects: Project[] = [
  slug: 'snipbyte',
  title: 'Snipbyte',
  description: 'A platform for free and premium coding templates.',
- longDescription: 'SnipByte is a dynamic platform offering a rich collection of free and premium coding templates tailored for web developers of all levels—from beginners to seasoned pros. Whether you\'re building with React, Next.js, WordPress, PHP, HTML, Tailwind, or JavaScript, SnipByte provides ready-to-use resources to accelerate your workflow and elevate your projects',
+ longDescription: 'SnipByte is a dynamic platform offering a rich collection of free and premium coding templates tailored for web developers of all levels, from beginners to seasoned pros. Whether you\'re building with React, Next.js, WordPress, PHP, HTML, Tailwind, or JavaScript, SnipByte provides ready-to-use resources to accelerate your workflow and elevate your projects',
  category: 'Web App',
  imageUrl: '/images/portfolio/snipbyte.png',
  technologies: ['React', 'Next.js', 'Vercel', 'TypeScript'],

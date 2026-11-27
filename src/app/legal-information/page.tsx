@@ -158,19 +158,19 @@ const legalInfoSections: PolicySectionItem[] = [
             <Link href="/terms-of-service" className="text-zinc-900 underline font-medium hover:text-primary">
               Terms of Service
             </Link>{' '}
-            — Governs access to and use of this website.
+            - Governs access to and use of this website.
           </li>
           <li>
             <Link href="/privacy-policy" className="text-zinc-900 underline font-medium hover:text-primary">
               Privacy Policy
             </Link>{' '}
-            — Details how we collect, store, and process personal and corporate data.
+            - Details how we collect, store, and process personal and corporate data.
           </li>
           <li>
             <Link href="/cookies-policy" className="text-zinc-900 underline font-medium hover:text-primary">
               Cookies Policy
             </Link>{' '}
-            — Outlines cookie utilization and user preferences.
+            - Outlines cookie utilization and user preferences.
           </li>
         </ul>
       </>

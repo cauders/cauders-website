@@ -196,7 +196,7 @@ export default function MobileAppDevelopment({
                   'Mobile <span class="text-cyan-gradient font-medium inline-block">App</span>',
                   '<span class="text-cyan-gradient font-medium inline-block">Development</span>',
                 ]}
-                subheading="We design and develop mobile applications around your users, product requirements, and business workflows—making your services easier to access and your essential tasks easier to complete on the go."
+                subheading="We design and develop mobile applications around your users, product requirements, and business workflows, making your services easier to access and your essential tasks easier to complete on the go."
                 align="left"
                 subheadingMaxWidth="max-w-xl"
                 subheadingClassName="text-xs sm:text-sm md:text-base lg:text-lg text-foreground/80 dark:text-zinc-300 leading-relaxed font-normal mb-5 sm:mb-8"
@@ -458,7 +458,7 @@ export default function MobileAppDevelopment({
               {
                 icon: <Smartphone className="w-5 h-5 text-white" />,
                 title: 'iOS & Android Applications',
-                desc: 'Select the platform approach around your users, requirements, and product priorities—native, cross-platform, or hybrid.',
+                desc: 'Select the platform approach around your users, requirements, and product priorities: native, cross-platform, or hybrid.',
               },
               {
                 icon: <Users className="w-5 h-5 text-white" />,

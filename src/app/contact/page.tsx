@@ -3,7 +3,7 @@ import ContactPageContent from '@/components/cauders/ContactPageContent';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Us — Start Your Software or AI Project',
+  title: 'Contact Us | Start Your Software or AI Project',
   description:
     'Discuss your custom software, SaaS, cloud modernization, or applied AI project with our engineering team and map out a clear delivery plan.',
   path: '/contact',

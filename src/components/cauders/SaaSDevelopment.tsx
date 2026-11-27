@@ -205,7 +205,7 @@ export default function SaaSDevelopment({
                 lines={[
                   'SaaS <span class="text-cyan-gradient font-medium inline-block">Development</span>',
                 ]}
-                subheading="We design and develop SaaS products around your business model, customer needs, and product requirements—bringing together the functionality, integrations, and platform foundations your service needs."
+                subheading="We design and develop SaaS products around your business model, customer needs, and product requirements, bringing together the functionality, integrations, and platform foundations your service needs."
                 align="left"
                 subheadingMaxWidth="max-w-xl"
                 subheadingClassName="text-xs sm:text-sm md:text-base lg:text-lg text-foreground/80 dark:text-zinc-300 leading-relaxed font-normal mb-5 sm:mb-8"
