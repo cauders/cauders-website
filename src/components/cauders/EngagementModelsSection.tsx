@@ -36,9 +36,9 @@ const engagementModels: EngagementModel[] = [
       'API Gateway & Cloud Integration',
     ],
     slaHighlights: [
-      '100% IP & source code ownership upon sign-off',
-      'Milestone-gated reviews & zero unexpected costs',
-      'Comprehensive 30-day post-launch warranty',
+      'Source-code handover and IP terms defined in your agreement',
+      'Milestone-gated reviews with agreed change control',
+      'Post-handover defect period defined in your agreement',
     ],
     ctaText: 'Explore Our Services',
     ctaHref: '/services',
@@ -50,7 +50,7 @@ const engagementModels: EngagementModel[] = [
     title: 'Dedicated Engineering Teams',
     subhead: 'Dedicated senior engineering pods scaled around your roadmap.',
     description:
-      'Embed dedicated full-stack engineers, architects, and QA specialists directly into your delivery cadence. Pre-vetted senior talent aligned with your codebase, tools, and technical leadership.',
+      'Embed dedicated full-stack engineers, architects, and QA specialists directly into your delivery cadence. Engineers aligned with your codebase, tools, and technical leadership.',
     promptQuestion: 'Pod Capabilities & Roles:',
     items: [
       'Full-Stack Engineers (React, Next.js, Node, Python)',
@@ -59,9 +59,9 @@ const engagementModels: EngagementModel[] = [
       'Applied AI & Machine Learning Engineers',
     ],
     slaHighlights: [
-      'Guaranteed 4+ hours daily timezone overlap',
-      'Senior engineers embedded directly into your Slack & Jira',
-      'Strict 90%+ test coverage & automated CI/CD',
+      'Working-hours overlap and communication cadence agreed per engagement',
+      'Collaboration tools and access arrangements established during onboarding',
+      'Testing and deployment automation aligned with project requirements',
     ],
     ctaText: 'Explore Dedicated Teams',
     ctaHref: '/services/staff-augmentation/staff-augmentation-offshoring',
@@ -71,20 +71,20 @@ const engagementModels: EngagementModel[] = [
     image:
       'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_256/v1792712759/image-Photoroom4_1_dvnidv.png',
     title: 'Strategic Partnerships',
-    subhead: 'White-label engineering capacity for consultancies and digital agencies.',
+    subhead: 'Structured partnerships with technology companies, consultancies, and business-development partners.',
     description:
-      'Deliver complex enterprise builds, expand high-margin technical capabilities, and protect client relationships under strict confidential non-disclosure and white-label governance.',
-    promptQuestion: 'Partnership Frameworks:',
+      'Work with Cauders through referrals, co-delivery, white-label engineering, or market and channel partnerships, with roles, commercial terms, and confidentiality agreed in writing.',
+    promptQuestion: 'Partnership Models:',
     items: [
-      'White-Label Software Delivery',
-      'Co-Branded Architecture Proposals',
-      'Referral & Strategic Alliances',
-      'Technology & Solutions Partner',
+      'Referral & Introduction',
+      'Co-Delivery & Reciprocal',
+      'White-Label Engineering',
+      'Market & Channel',
     ],
     slaHighlights: [
-      'Strict bilateral NDAs & complete white-label privacy',
-      'Direct access to solutions architects on pre-sales calls',
-      'Transparent wholesale partner pricing in USD',
+      'Confidentiality arrangements before protected information is shared',
+      'Senior engineers in qualified pre-sales discussions',
+      'Commercial terms agreed in writing for each model',
     ],
     ctaText: 'Explore Partnership Models',
     ctaHref: '/partners',
@@ -159,10 +159,10 @@ export default function EngagementModelsSection() {
                     </ul>
                   </div>
 
-                  {/* SLA Commitments */}
+                  {/* Engagement Standards */}
                   <div className="pt-3.5 mt-3.5 border-t border-white/15">
                     <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-primary mb-2">
-                      SLA Commitments:
+                      Engagement Standards:
                     </p>
                     <ul className="space-y-1.5 text-[11px] sm:text-xs text-white/80">
                       {model.slaHighlights.map((sla, slaIdx) => (
@@ -189,7 +189,7 @@ export default function EngagementModelsSection() {
           ))}
         </div>
 
-        {/* Enterprise Operational SLAs & Engineering Standards Strip */}
+        {/* Enterprise Operational Standards & Governance Strip */}
         <ScrollFadeIn delay={220}>
           <div className="mt-6 lg:mt-7 rounded-3xl p-6 sm:p-8 bg-black/[0.14] border-[0.5px] border-primary/40 hover:border-primary/90 hover:bg-black/[0.20] backdrop-blur-[20px] transition-all duration-300 shadow-none overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-5 border-b border-white/15">
@@ -198,64 +198,64 @@ export default function EngagementModelsSection() {
                   Operational Standards
                 </span>
                 <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                  Enterprise Service Level Agreements &amp; Governance
+                  How We Govern Engagements
                 </h3>
               </div>
               <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium text-white/85 bg-white/[0.08] border border-white/15 shrink-0 self-start md:self-center">
-                Guaranteed across all engagements
+                Defined in each engagement agreement
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-              {/* SLA 1 */}
+              {/* Standard 1 */}
               <div className="flex flex-col">
                 <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
-                  100% IP &amp; Code Ownership
+                  Code &amp; IP Handover
                 </h4>
                 <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
-                  All source code, Docker configs, CI/CD pipelines, and infrastructure scripts transfer directly to your organization upon milestone sign-off. Zero vendor lock-in.
+                  Source-code handover, intellectual property ownership, and permitted use are defined in the applicable agreement, including the treatment of pre-existing and third-party components.
                 </p>
               </div>
 
-              {/* SLA 2 */}
+              {/* Standard 2 */}
               <div className="flex flex-col">
                 <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
                   <Clock className="w-4 h-4" />
                 </div>
                 <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
-                  Guaranteed Timezone Overlap
+                  Working-Hours Overlap
                 </h4>
                 <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
-                  Guaranteed minimum 4 hours daily synchronous overlap with your team&apos;s business hours for standups and architecture reviews.
+                  Working-hours overlap and communication cadence with your team are agreed at the start of each engagement.
                 </p>
               </div>
 
-              {/* SLA 3 */}
+              {/* Standard 3 */}
               <div className="flex flex-col">
                 <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
-                  30-Day Defect Warranty
+                  Post-Handover Defect Period
                 </h4>
                 <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
-                  Every release is backed by a 30-day post-handover warranty. Any discovered bugs or regressions are resolved promptly at zero cost.
+                  The duration, scope, and conditions for post-handover defect correction are defined in the applicable engagement agreement.
                 </p>
               </div>
 
-              {/* SLA 4 */}
+              {/* Standard 4 */}
               <div className="flex flex-col">
                 <div className="w-10 h-10 rounded-full bg-primary/15 border-[0.5px] border-primary/40 text-primary flex items-center justify-center shrink-0 mb-3">
                   <Lock className="w-4 h-4" />
                 </div>
                 <h4 className="text-base font-semibold text-white tracking-tight mb-1.5">
-                  Security &amp; Bilateral NDAs
+                  Security &amp; Confidentiality
                 </h4>
                 <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed font-normal">
-                  OWASP Top 10 remediation, encrypted data stores, SOC-2 readiness protocols, and mutual NDAs executed prior to technical architecture disclosure.
+                  Security requirements, access controls, and applicable technical safeguards are established according to the engagement&apos;s architecture, scope, and risk profile. Confidentiality arrangements are agreed before protected information is exchanged.
                 </p>
               </div>
             </div>

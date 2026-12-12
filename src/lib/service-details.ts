@@ -217,8 +217,8 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  },
  {
  title: 'Focus on Quality',
- description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.',
- stat: { value: '99.9%', label: 'Uptime Guaranteed' }
+ description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.',
+ stat: { value: 'High', label: 'Availability Focus' }
  }
  ],
  techStackTitle: 'Our Web Development Tech Stack',
@@ -331,7 +331,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in mobile app development serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -425,7 +425,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in custom software development serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -537,7 +537,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in ui ux design serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -628,7 +628,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
 
 },
@@ -815,7 +815,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  { title: 'MVP Development', description: 'Building core features to accelerate time-to-market.',
  imageUrl: 'https://images.unsplash.com/photo-1781638259915-01ddac8cb096?auto=format&fit=crop&q=80&w=800'
  },
- { title: 'Security & Compliance', description: 'Implementing robust security protocols (GDPR, SOC2).',
+ { title: 'Security & Access Controls', description: 'Implementing authentication, tenant isolation, encryption, and security controls aligned with your compliance requirements.',
  imageUrl: 'https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&q=80&w=800'
  },
  { title: 'Scaling & Optimization', description: 'Monitoring performance and scaling infrastructure as user base grows.',
@@ -848,7 +848,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in saas development serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -947,7 +947,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in cloud transformation serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -1039,7 +1039,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in digital consulting strategy serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -1137,7 +1137,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in business applications serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -1249,7 +1249,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
 },
  'cybersecurity-compliance': {
@@ -1266,7 +1266,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  heading: 'Protect What Matters Most',
  paragraphs: [
  'Cyber threats are evolving rapidly, and the cost of a data breach extends far beyond financial loss to severe reputational damage. We implement layered, robust security architectures to defend your digital assets.',
- 'Beyond defense, we help organizations navigate complex regulatory environments, ensuring their software and infrastructure comply with stringent industry standards like GDPR, HIPAA, and PCI-DSS.'
+ 'Beyond defense, we help organizations implement technical safeguards and architectural controls designed to support regulatory requirements such as GDPR, HIPAA, and PCI-DSS.'
  ],
  points: [
  { title: 'Vulnerability Assessments & Remediation', description: 'Expert solutions for vulnerability assessments & remediation engineered to maximize performance, ensure seamless integration, and drive scalable business outcomes.' },
@@ -1342,7 +1342,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in cybersecurity compliance serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -1441,7 +1441,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  whyUsCards: [
  { title: 'Proven Track Record', description: 'Successfully delivered complex projects across multiple industries.', icon: 'CheckCircle2' },
  { title: 'Expert Team', description: 'A dedicated team of senior developers, architects, and designers.', icon: 'Users' },
- { title: 'Focus on Quality', description: 'Rigorous testing and automated QA processes ensure resilient, zero-regression performance.', icon: 'Award' }
+ { title: 'Focus on Quality', description: 'Structured testing and QA workflows designed to catch regressions early and support reliable releases.', icon: 'Award' }
  ],
  industriesDescription: "Our expertise in staff augmentation offshoring serves a diverse range of sectors, providing tailored solutions that address unique business challenges.",
  industriesCtaText: 'View All Industries',
@@ -1537,8 +1537,8 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  },
  {
  title: 'Scalable Architecture',
- description: 'Built to handle peak holiday traffic without downtime.',
- stat: { value: '99.9%', label: 'Uptime' }
+ description: 'Engineered for resilient performance during high-traffic retail events.',
+ stat: { value: 'High-Traffic', label: 'Resilience' }
  },
  {
  title: 'Conversion Focused',
@@ -1844,7 +1844,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  {
  title: 'Uncompromising Quality',
  description: 'Our dual approach of manual and automated testing catches edge cases.',
- stat: { value: 'Reliability', label: 'Guaranteed' }
+ stat: { value: 'Release', label: 'Confidence' }
  },
  {
  title: 'Performance Under Load',
@@ -1944,13 +1944,13 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  icon: 'Activity',
  title: 'Proactive Resolution',
  description: 'We fix potential issues before they impact your end-users.',
- stat: { value: '24/7', label: 'Monitoring' }
+ stat: { value: 'Proactive', label: 'Health Monitoring' }
  },
  {
  icon: 'Shield',
  title: 'Security First',
  description: 'Constant vigilance against emerging threats and vulnerabilities.',
- stat: { value: 'Zero', label: 'Breaches' }
+ stat: { value: 'Ongoing', label: 'Security Patching' }
  },
  {
  icon: 'TrendingDown',
@@ -2050,7 +2050,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  {
  title: 'Dedicated Support',
  description: 'Expert help when you need it, especially during peak seasons.',
- stat: { value: '24/7', label: 'Availability' }
+ stat: { value: 'Agreed SLA', label: 'Support Coverage' }
  },
  {
  title: 'Performance Focus',
@@ -2232,7 +2232,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  },
  {
  question: "How is data security evaluated during the assessment?",
- answer: "We perform a thorough audit of your data access controls, encryption standards, and compliance frameworks (such as SOC2 or HIPAA) to ensure any future AI implementation will be secure."
+ answer: "We review your data access controls, encryption practices, and applicable governance or regulatory requirements so security prerequisites are identified before implementation."
  },
  {
  question: "What happens after the readiness assessment is complete?",
@@ -2339,7 +2339,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  },
  {
  question: "Who owns the intellectual property for the custom AI solution?",
- answer: "When you partner with Cauders for custom AI development, the final models, source code, and all associated intellectual property belong entirely to your organization."
+ answer: "Source-code handover, intellectual property ownership, and permitted use of models and deliverables are defined in the applicable agreement, including the treatment of pre-existing and third-party components."
  },
  {
  question: "How do you ensure the AI model is unbiased and accurate?",
@@ -3027,7 +3027,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
       heading: 'Safe, Compliant, Responsible AI',
  paragraphs: [
  'As AI adoption accelerates, so do the risks of data leakage, prompt injection, and regulatory non-compliance. Enterprise AI must be built on a foundation of zero-trust security and strict governance to protect proprietary data and maintain customer trust.',
- 'We implement comprehensive AI security architectures. We ensure your LLMs respect role-based access controls (RBAC), prevent sensitive data from leaking into model training, and comply with strict industry regulations like HIPAA, GDPR, and SOC2.'
+ 'We design AI security architectures with role-based access controls (RBAC), data-boundary safeguards against unintended model-training exposure, and technical controls aligned with your organization\'s privacy and regulatory requirements.'
  ],
  points: [
  { title: 'Data Privacy and Boundary Controls', description: 'Expert solutions for data privacy and boundary controls engineered to maximize performance, ensure seamless integration, and drive scalable business outcomes.' },
@@ -3042,8 +3042,8 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  answer: "We implement strict Retrieval-Augmented Generation (RAG) guardrails, factual output validation layers, and confidence scoring to drastically minimize the risk of AI hallucinations."
  },
  {
- question: "Are your AI solutions HIPAA, GDPR, or SOC2 compliant?",
- answer: "Yes. We architect our solutions to meet rigorous compliance standards, utilizing secure enclaves, dynamic data masking, and enterprise-grade cloud environments to ensure regulatory adherence."
+ question: "How do you address privacy and regulatory requirements in AI solutions?",
+ answer: "Regulatory compliance depends on your specific jurisdiction, data, and organizational controls. We design technical safeguards—such as private cloud deployments, data masking, encryption, and role-based access controls—in alignment with your compliance requirements."
  },
  {
  question: "Do you perform security audits on AI models?",

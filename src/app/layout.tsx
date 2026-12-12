@@ -16,6 +16,7 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo';
 
 export const viewport: Viewport = {
   themeColor: '#011417',
+  colorScheme: 'only light',
   width: 'device-width',
   initialScale: 1,
 };
@@ -187,8 +188,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="light" style={{ colorScheme: 'only light' }} suppressHydrationWarning>
       <head>
+        <meta name="supported-color-schemes" content="light" />
+        <meta name="darkreader-lock" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -202,7 +205,13 @@ export default function RootLayout({
           'flex flex-col min-h-screen antialiased font-body overflow-x-clip'
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          forcedTheme="light"
+          enableSystem={false}
+          enableColorScheme={false}
+        >
           <>
             <Suspense fallback={null}>
               <NavigationProgress />

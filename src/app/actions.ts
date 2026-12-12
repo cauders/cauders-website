@@ -467,16 +467,22 @@ export async function submitApplicationForm(formData: FormData) {
   }
 }
 
-// --- 5. Partnership Application Form Logic ---
+// --- 5. Partnership Enquiry Form Logic ---
 
 const partnerFormSchema = z.object({
   firstName: z.string().trim().min(2, { message: 'First name is required.' }),
   lastName: z.string().trim().min(2, { message: 'Last name is required.' }),
   email: z.string().trim().email({ message: 'Please enter a valid email address.' }),
-  company: z.string().trim().min(2, { message: 'Company name is required.' }),
-  country: z.string().trim().min(2, { message: 'Country is required.' }),
+  company: z.string().trim().min(2, { message: 'Company or business name is required.' }),
+  website: z.preprocess(
+    normalizeOptionalUrl,
+    z.union([z.string().max(300).url({ message: 'Please enter a valid website or profile URL.' }), z.literal('')])
+  ),
+  markets: z.string().trim().min(2, { message: 'Please tell us which markets you serve.' }),
+  partnerType: z.string().trim().min(1, { message: 'Please select which option best describes you.' }),
   model: z.string().trim().min(1, { message: 'Please select a partnership model.' }),
-  message: z.string().trim().min(10, { message: 'Please provide some details about your market and clients.' }),
+  contribution: z.string().trim().min(10, { message: 'Please tell us what you would bring to the partnership.' }),
+  expectations: z.string().trim().max(5000).optional().or(z.literal('')),
 });
 
 export async function submitPartnerForm(data: unknown) {
@@ -484,10 +490,22 @@ export async function submitPartnerForm(data: unknown) {
 
   if (!parsedData.success) {
     console.error('Partner form validation error:', parsedData.error.flatten().fieldErrors);
-    return { success: false, message: 'Please verify all required form fields.' };
+    const firstError = Object.values(parsedData.error.flatten().fieldErrors).flat()[0];
+    return { success: false, message: firstError || 'Please verify all required form fields.' };
   }
 
-  const { firstName, lastName, email, company, country, model, message } = parsedData.data;
+  const {
+    firstName,
+    lastName,
+    email,
+    company,
+    website,
+    markets,
+    partnerType,
+    model,
+    contribution,
+    expectations,
+  } = parsedData.data;
 
   const transporter = getTransporter();
   if (!transporter) {
@@ -497,36 +515,45 @@ export async function submitPartnerForm(data: unknown) {
   const senderEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'info@cauders.com';
   const recipient = process.env.PARTNER_RECIPIENT_EMAIL || 'info@cauders.com';
   const safeEmail = escapeHtml(email);
+  const safeWebsite = website ? escapeHtml(website) : '';
 
   try {
     const info = await transporter.sendMail({
       from: `"Cauders Partnerships" <${senderEmail}>`,
       to: recipient,
-      subject: sanitizeHeader(`New Partnership Application from ${firstName} ${lastName} (${company})`),
+      subject: sanitizeHeader(`New Partnership Enquiry from ${firstName} ${lastName} (${company})`),
       replyTo: sanitizeHeader(email),
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
-          <h2 style="color: #042f2e; margin-top: 0;">New Partner Program Application</h2>
+          <h2 style="color: #042f2e; margin-top: 0;">New Partnership Enquiry</h2>
           <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
-            <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Name:</td><td>${escapeHtml(firstName)} ${escapeHtml(lastName)}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold; width: 160px;">Name:</td><td>${escapeHtml(firstName)} ${escapeHtml(lastName)}</td></tr>
             <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
             <tr><td style="padding: 6px 0; font-weight: bold;">Company:</td><td>${escapeHtml(company)}</td></tr>
-            <tr><td style="padding: 6px 0; font-weight: bold;">Country / Market:</td><td>${escapeHtml(country)}</td></tr>
-            <tr><td style="padding: 6px 0; font-weight: bold;">Selected Model:</td><td>${escapeHtml(model)}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Website / Profile:</td><td>${
+              safeWebsite ? `<a href="${safeWebsite}">${safeWebsite}</a>` : '—'
+            }</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Markets Served:</td><td>${escapeHtml(markets)}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Partner Type:</td><td>${escapeHtml(partnerType)}</td></tr>
+            <tr><td style="padding: 6px 0; font-weight: bold;">Model of Interest:</td><td>${escapeHtml(model)}</td></tr>
           </table>
-          <h3 style="margin-top: 20px; color: #111827;">Client &amp; Market Details:</h3>
+          <h3 style="margin-top: 20px; color: #111827;">What They Would Bring:</h3>
           <div style="background-color: #f9fafb; padding: 14px; border-radius: 6px; border-left: 4px solid #0d9488;">
-            ${formatMultilineHtml(message)}
+            ${formatMultilineHtml(contribution)}
+          </div>
+          <h3 style="margin-top: 20px; color: #111827;">What They're Looking For:</h3>
+          <div style="background-color: #f9fafb; padding: 14px; border-radius: 6px; border-left: 4px solid #0d9488;">
+            ${expectations ? formatMultilineHtml(expectations) : '—'}
           </div>
         </div>
       `,
     });
 
-    console.log('Partner application emailed successfully:', info.messageId);
+    console.log('Partner enquiry emailed successfully:', info.messageId);
     return {
       success: true,
       message:
-        "Thank you for applying to the Cauders Partner Program! We'll review your details and reach out within two business days.",
+        'Thank you for your interest in partnering with Cauders. We aim to review partnership enquiries and respond within two business days.',
     };
   } catch (error: unknown) {
     console.error('Failed to send partner email:', error);

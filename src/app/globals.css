@@ -24,6 +24,7 @@ html.lenis, html.lenis body {
 
 @layer base {
   :root {
+    color-scheme: only light;
     --background: 0 0% 97.3%; /* #F8F8F8 */
     --foreground: 0 0% 0%; /* Pure Black */
     --card: 0 0% 100%;
@@ -48,31 +49,6 @@ html.lenis, html.lenis body {
     --subtle: 0 0% 94%; /* Light Silver */
     --dark-teal: 181 81% 18%; /* #09555A */
   }
-
-  .dark {
-    --background: 222 47% 11%;
-    --foreground: 0 0% 100%; /* Pure White */
-    --card: 222 47% 11%;
-    --card-foreground: 0 0% 100%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 177 78% 72%; /* #8CEAE5 */
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 21% 65%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 177 78% 72%;
-    --zinc: 181 81% 18%; /* #09555A Unified Dark Teal */
-    --subtle: 217 33% 15%; /* Darker subtle for dark mode */
-    --dark-teal: 181 81% 18%; /* #09555A */
-  }
 }
 
 @layer base {
@@ -88,6 +64,7 @@ html.lenis, html.lenis body {
     @apply capitalize font-headline;
   }
   html {
+    color-scheme: only light !important;
     scroll-behavior: smooth;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -230,19 +207,6 @@ html.lenis, html.lenis body {
 
   .group:hover .outline-circle {
     stroke-dashoffset: 0;
-  }
-
-  .chat-input-container {
-    @apply w-full flex items-center p-1 rounded-full bg-background transition-all duration-300;
-    box-shadow:
-      inset 0 0 0 1.5px hsl(var(--border)), /* Inner subtle border */
-      0 2px 4px hsl(var(--primary) / 0.1); /* Soft shadow underneath */
-  }
-
-  .chat-input-container:focus-within {
-    box-shadow:
-      inset 0 0 0 2px hsl(var(--primary)), /* Inner focus border */
-      0 0 12px hsl(var(--primary) / 0.5); /* Glowing shadow on focus */
   }
 
   .active-service-card {
@@ -415,15 +379,6 @@ html.lenis, html.lenis body {
     background-color: hsl(var(--primary) / 0.8);
   }
 
-  .animate-chat-icon-float {
-    animation: chat-icon-float 4s ease-in-out infinite;
-  }
-
-  @keyframes chat-icon-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  
   @keyframes peek-and-hide {
     0% { transform: translate(-50%, 100%); opacity: 0; }
     20%, 80% { transform: translate(-50%, -40%); opacity: 1; }
@@ -488,13 +443,6 @@ html.lenis, html.lenis body {
     background-image: none !important;
   }
 
-  .chat-bubble-user {
-    @apply rounded-lg rounded-br-none;
-  }
-
-  .chat-bubble-bot {
-      @apply rounded-lg rounded-bl-none;
-  }
   .hover-white-to-black {
     @apply bg-white text-black hover:bg-black hover:text-primary transition-colors duration-300;
   }

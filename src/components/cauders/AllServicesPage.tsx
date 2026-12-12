@@ -132,7 +132,7 @@ const serviceSections: ServiceSection[] = [
         title: 'Strategic Partnerships',
         href: '/partners',
         description:
-          "Work with Cauders through a partnership model suited to your business, whether you're exploring referrals, white-label delivery, or complementary engineering capabilities.",
+          'Partner with Cauders through referrals, co-delivery, white-label engineering, or market and channel partnerships, with clearly defined roles and commercial terms.',
       },
     ],
   },

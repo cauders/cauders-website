@@ -217,7 +217,7 @@ export const industryDetails: Record<string, DetailedIndustryData> = {
  },
  {
  title: 'Security and Compliance',
- description: 'Ensure your financial systems are resilient, secure, and fully compliant with eIDV (Electronic Identity Verification) and AISP requirements.',
+ description: 'Design financial systems to be resilient, secure, and aligned with eIDV (Electronic Identity Verification) and AISP technical requirements.',
  icon: 'Lock'
  }
  ]
@@ -328,11 +328,11 @@ export const industryDetails: Record<string, DetailedIndustryData> = {
  },
  overview: {
  title: 'Transforming care with future-ready healthcare software',
- description: 'Cauders delivers secure, HIPAA-compliant, and user-focused healthcare software that empowers providers and patients alike. As an end-to-end development partner, we support you through every stage of the software development life cycle. From strategy and compliance architecture to development and deployment. Delivering scalable systems that improve clinical outcomes and operational efficiency. We focus on creating highly scalable systems that drive measurable business value, enhance user engagement, and maintain strict compliance standards globally. By bridging the gap between innovative technology and deep industry expertise, we empower you to modernize your operations and stay ahead of the curve.',
+ description: 'Cauders delivers secure, privacy-conscious, and user-focused healthcare software that empowers providers and patients alike. As an end-to-end development partner, we support you through every stage of the software development life cycle. From strategy and compliance architecture to development and deployment. Delivering scalable systems that improve clinical outcomes and operational efficiency. We focus on creating highly scalable systems that drive measurable business value, enhance user engagement, and align with applicable healthcare security standards. By bridging the gap between innovative technology and deep industry expertise, we empower you to modernize your operations and stay ahead of the curve.',
     imageUrl: 'https://images.unsplash.com/photo-1760199789455-49098afd02f0?auto=format&fit=crop&q=80&w=1200',
  bullets: [
  'Secure telemedicine and patient portals',
- 'HIPAA-compliant data architecture and management',
+ 'HIPAA-aligned data architecture and access controls',
  'Seamless EHR/EMR integrations',
  'AI-driven healthcare analytics'
  ]
@@ -353,7 +353,7 @@ export const industryDetails: Record<string, DetailedIndustryData> = {
  },
  {
  title: 'Compliance & security',
- description: 'From HIPAA and GDPR to SOC2, we ensure strict regulatory adherence and PHI security from the initial architectural design phases.',
+ description: 'We design security controls, access boundaries, and encryption practices to support your regulatory and PHI protection requirements from the initial architectural phases.',
  icon: 'ShieldCheck'
  },
  {
@@ -421,7 +421,7 @@ export const industryDetails: Record<string, DetailedIndustryData> = {
  },
  {
  title: 'Security and Compliance',
- description: 'Ensure your clinical systems are resilient, encrypted, and fully compliant with HIPAA, HITECH, and GDPR requirements.',
+ description: 'Design clinical systems with resilience, encryption, and technical safeguards aligned with HIPAA, HITECH, and GDPR requirements.',
  icon: 'Lock'
  }
  ]
@@ -1204,7 +1204,7 @@ export const industryDetails: Record<string, DetailedIndustryData> = {
  },
  {
  title: 'Data privacy & compliance',
- description: 'We embed strict data privacy controls to ensure full compliance with regulations like COPPA and FERPA, keeping student information entirely secure.',
+ description: 'We embed data privacy and access controls designed to support your COPPA and FERPA compliance requirements.',
  icon: 'ShieldCheck'
  }
  ]
@@ -1310,7 +1310,7 @@ export const industryDetails: Record<string, DetailedIndustryData> = {
  },
  {
  question: 'How do you handle COPPA and FERPA compliance?',
- answer: 'We build privacy into the architecture from day one. We implement strict data anonymization, robust encryption at rest and in transit, and role-based access controls to ensure total compliance with student data privacy laws.'
+ answer: 'We build privacy into the architecture from day one, implementing data minimization, encryption at rest and in transit, and role-based access controls designed to support applicable student data privacy requirements.'
  }
  ]
  },
