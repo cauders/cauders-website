@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PartnersPageContent from '@/components/cauders/PartnersPageContent';
+import { partnerFaqs } from '@/lib/partner-faqs';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,17 +13,33 @@ export const metadata: Metadata = buildPageMetadata({
   ogAlt: 'Cauders Strategic Partnerships',
 });
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: 'Home', path: '/' },
-  { name: 'Partners', path: '/partners' },
-]);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildBreadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Partners', path: '/partners' },
+    ]),
+    {
+      '@type': 'FAQPage',
+      mainEntity: partnerFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
 
 export default function PartnersPage() {
   return (
     <div className="min-h-screen text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PartnersPageContent />
     </div>

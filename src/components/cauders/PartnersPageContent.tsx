@@ -39,6 +39,7 @@ import {
 import { submitPartnerForm } from '@/app/actions';
 import { trackConversion } from '@/lib/analytics';
 import { getCaseStudyBySlug, type CaseStudy } from '@/lib/case-studies-data';
+import { partnerFaqs } from '@/lib/partner-faqs';
 import { optimizeCloudinaryUrl } from '@/lib/seo';
 
 interface BenefitItem {
@@ -238,44 +239,6 @@ const broaderExperienceSlugs = [
   'nordic-ecommerce-storefront',
 ];
 
-const partnerFaqs = [
-  {
-    question: 'Who leads the client relationship and holds the contract?',
-    answer:
-      'It depends on the model, as shown on each partnership card, and is confirmed in writing before work begins.',
-  },
-  {
-    question: 'Can software companies partner with Cauders?',
-    answer:
-      'Yes. Our Co-Delivery & Reciprocal model is designed for technology companies with complementary specializations, including two-way referrals.',
-  },
-  {
-    question: 'How does referral compensation work?',
-    answer:
-      'Compensation applies to accepted opportunities. Opportunity registration, how compensation is calculated and when it is paid are agreed in writing during qualification.',
-  },
-  {
-    question: 'Who owns the software and source code?',
-    answer:
-      "Intellectual property ownership, permitted use and source-code handover are defined in each engagement's agreement, including the treatment of pre-existing and third-party components.",
-  },
-  {
-    question: 'Is confidentiality in place when I submit an enquiry?',
-    answer:
-      'Submitting this form does not create a confidentiality agreement. Protected information is covered by an NDA or the partnership agreement before it is shared.',
-  },
-  {
-    question: 'Do partnerships require exclusivity?',
-    answer:
-      'No. Partnerships are non-exclusive by default. Exclusive arrangements may be negotiated in specific cases under a formal written agreement.',
-  },
-  {
-    question: 'What about maintenance, ongoing support and defect correction?',
-    answer:
-      'Maintenance, ongoing support and post-handover defect correction are defined for each engagement and, depending on the model, provided directly by Cauders or through the partner.',
-  },
-];
-
 function CaseStudyEvidenceCard({
   study,
   summary,
@@ -296,6 +259,7 @@ function CaseStudyEvidenceCard({
             src={optimizeCloudinaryUrl(study.heroImage, 800)}
             alt={study.publicLabel}
             fill
+            unoptimized
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
             className="object-cover object-center grayscale contrast-[1.05] group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
           />
@@ -495,6 +459,7 @@ export default function PartnersPageContent() {
                     )}
                     alt="Why Partner With Cauders"
                     fill
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
