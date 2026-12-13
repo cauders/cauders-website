@@ -208,12 +208,12 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  {
  title: 'Proven Track Record',
  description: 'Successfully delivered complex web projects across multiple industries.',
- stat: { value: '100+', label: 'Projects Completed' }
+ stat: { value: 'Cross-Industry', label: 'Delivery Experience' }
  },
  {
  title: 'Expert Team',
  description: 'A dedicated team of senior developers, architects, and designers.',
- stat: { value: '50+', label: 'Tech Experts' }
+ stat: { value: 'Multidisciplinary', label: 'Engineering Team' }
  },
  {
  title: 'Focus on Quality',
@@ -1533,7 +1533,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  {
  title: 'Platform Expertise',
  description: 'Deep knowledge of Shopify Plus, WooCommerce, and custom headless stacks.',
- stat: { value: '100+', label: 'Stores Launched' }
+ stat: { value: 'Multi-Platform', label: 'Commerce Expertise' }
  },
  {
  title: 'Scalable Architecture',
@@ -1543,7 +1543,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  {
  title: 'Conversion Focused',
  description: 'Every engineering decision is aimed at reducing cart abandonment.',
- stat: { value: '3x', label: 'ROI Potential' }
+ stat: { value: 'Conversion', label: 'Focused Engineering' }
  }
  ],
  techStackTitle: 'E-Commerce Tech Stack',
@@ -1632,7 +1632,7 @@ export const detailedServices: Record<string, DetailedServiceData> = {
  {
  title: 'Design That Sells',
  description: 'Every layout choice is backed by e-commerce psychology and data.',
- stat: { value: '+40%', label: 'Avg Conversion Lift' }
+ stat: { value: 'Data-Informed', label: 'Design Decisions' }
  },
  {
  title: 'Mobile-First Approach',

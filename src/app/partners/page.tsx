@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
     'Partner with Cauders through referrals, co-delivery, white-label engineering, or market and channel partnerships, with defined roles, clear commercial terms, and software, AI, and automation delivery.',
   path: '/partners',
   ogImage:
-    'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1786803239/partnership_hero_k4d2xn.png',
+    'https://res.cloudinary.com/cauders/image/upload/v1797171994/Partnership_mgqxqc.jpg',
   ogAlt: 'Cauders Strategic Partnerships',
 });
 

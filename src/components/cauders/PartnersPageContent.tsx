@@ -11,6 +11,9 @@ import {
   Globe,
   ChevronRight,
   Plus,
+  Cpu,
+  Building2,
+  UserCheck,
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,6 +22,14 @@ import ArrowBadge from './ArrowBadge';
 import GlassBadge from './GlassBadge';
 import SectionHeading from './SectionHeading';
 import GradientContainer from './GradientContainer';
+import InfoCard from './InfoCard';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import {
   Accordion,
   AccordionContent,
@@ -30,36 +41,66 @@ import { trackConversion } from '@/lib/analytics';
 import { getCaseStudyBySlug, type CaseStudy } from '@/lib/case-studies-data';
 import { optimizeCloudinaryUrl } from '@/lib/seo';
 
+interface BenefitItem {
+  title: string;
+  description: string;
+}
+
+const partnerBenefits: BenefitItem[] = [
+  {
+    title: 'Broader Engineering Capabilities',
+    description:
+      'Extend your offering with custom software, AI-enabled applications, workflow automation and digital product engineering.',
+  },
+  {
+    title: 'Senior Expertise When It Counts',
+    description:
+      'For qualified opportunities, involve our engineering leads in technical discovery, solution scoping and effort assessment, helping you develop a more informed proposal.',
+  },
+  {
+    title: 'Flexible Ways to Work Together',
+    description:
+      'Refer an opportunity, deliver jointly, exchange work as reciprocal partners, or engage us for white-label engineering.',
+  },
+  {
+    title: 'Clarity Before Work Begins',
+    description:
+      'Client responsibilities, delivery scope, confidentiality and commercial terms are agreed upfront, so both sides can focus on the client.',
+  },
+];
+
 interface PartnerProfile {
+  icon: typeof Handshake;
   title: string;
   description: string;
 }
 
 const partnerProfiles: PartnerProfile[] = [
   {
-    title: 'Software & Technology Companies',
-    description:
-      'Companies with complementary specializations that want to exchange qualified opportunities, collaborate on larger engagements, or provide implementation support to one another.',
+    icon: Cpu,
+    title: 'Technology Companies',
+    description: 'Complementary specializations and shared opportunities.',
   },
   {
+    icon: Building2,
     title: 'Agencies & Consultancies',
-    description:
-      'Digital, marketing, and strategy firms that want to offer their clients software, AI, or automation delivery, either under their own brand or alongside Cauders.',
+    description: 'Add engineering and AI delivery to your client offering.',
   },
   {
-    title: 'Independent Advisors & Consultants',
-    description:
-      'Professionals who advise businesses and want a dependable engineering company to recommend when their clients need technical delivery.',
+    icon: UserCheck,
+    title: 'Independent Advisors',
+    description: 'Recommend a trusted engineering partner when your clients need technical delivery.',
   },
   {
+    icon: Handshake,
     title: 'Business-Development Partners',
     description:
-      'Individuals and firms with genuine access to decision-makers who can identify and introduce qualified opportunities in specific markets or sectors.',
+      'Introduce qualified opportunities through established relationships with decision-makers.',
   },
   {
-    title: 'Implementation & Market Partners',
-    description:
-      "Partners who can support Cauders' presence in a defined region, industry, or customer segment under an agreed commercial structure.",
+    icon: Globe,
+    title: 'Market & Channel Partners',
+    description: 'Develop a long-term Cauders presence in a defined region or sector.',
   },
 ];
 
@@ -70,11 +111,7 @@ interface PartnershipModel {
   subhead: string;
   intro: string;
   points: string[];
-  accountability: {
-    lead: string;
-    contracting: string;
-    delivery: string;
-  };
+  accountability: string;
 }
 
 const models: PartnershipModel[] = [
@@ -82,73 +119,57 @@ const models: PartnershipModel[] = [
     number: '01',
     icon: Handshake,
     title: 'Referral & Introduction Partnerships',
-    subhead: 'Introduce qualified opportunities. Cauders takes it from there.',
+    subhead: 'Introduce the opportunity. We take it from there.',
     intro:
-      'You introduce a business that needs software, AI, or automation. Cauders handles discovery, technical scoping, proposals, contracting, and delivery directly with the client.',
+      'Know a business that needs software, AI or automation? Make the introduction and be recognised for the opportunity you create.',
     points: [
-      'Opportunities are reviewed by Cauders before acceptance',
-      'Compensation applies to accepted opportunities, on terms agreed in writing',
-      'No quotas or exclusivity requirements by default',
+      'Cauders manages discovery, proposals and technical delivery',
+      'Referral compensation for accepted opportunities',
+      'Non-exclusive referral arrangements by default',
     ],
-    accountability: {
-      lead: 'Cauders',
-      contracting: 'Cauders and the client',
-      delivery: 'Cauders',
-    },
+    accountability: 'Client-facing lead: Cauders · Contracting party: Cauders contracts directly with the client',
   },
   {
     number: '02',
     icon: Users,
     title: 'Co-Delivery & Reciprocal Partnerships',
-    subhead: 'Two companies, complementary capabilities, shared opportunities.',
+    subhead: 'Combine strengths and win larger engagements.',
     intro:
-      'For technology companies whose services complement ours. We exchange qualified opportunities, combine capabilities on larger engagements, or provide implementation support to one another, while each company retains its own clients and specializations.',
+      "For technology companies whose services complement ours. We exchange opportunities, propose jointly and support each other's delivery.",
     points: [
-      'Two-way referrals and joint proposals where appropriate',
-      'Lead party and scope split agreed per engagement',
-      'Subcontracting and client-relationship terms set in writing',
+      'Each company retains its existing client relationships',
+      'Responsibilities for jointly developed opportunities agreed per engagement',
+      'Two-way referrals and joint proposals',
     ],
-    accountability: {
-      lead: 'Agreed per engagement',
-      contracting: 'The designated lead party, agreed per engagement',
-      delivery: 'Shared, according to the agreed scope split',
-    },
+    accountability: 'Client-facing lead and contracting party: agreed per engagement',
   },
   {
     number: '03',
     icon: Briefcase,
     title: 'White-Label Engineering Partnerships',
-    subhead: 'You lead the client engagement. Cauders delivers the engineering.',
+    subhead: 'Your brand. Your client. Our engineering.',
     intro:
-      'You contract with your client and manage the engagement under your own brand, and engage Cauders for agreed engineering work delivered under a white-label and confidentiality arrangement.',
+      'Offer custom software, AI and automation under your own brand. You lead the client relationship, and Cauders delivers the agreed engineering work within your delivery process and agreed quality requirements.',
     points: [
-      'White-label and confidentiality terms agreed before work begins',
-      'Defined technical scope, quality expectations, and handover',
-      'Source-code handover and IP rights defined in each agreement, including pre-existing and third-party components',
+      'Delivery aligned with agreed processes and tools',
+      'Structured technical handover',
+      'Confidentiality and client-facing arrangements agreed before work begins',
     ],
-    accountability: {
-      lead: 'Partner',
-      contracting: 'Partner with its client; Cauders with the partner',
-      delivery: 'Cauders, accountable to the partner for its contracted engineering scope',
-    },
+    accountability: 'Client-facing lead: you · Contracting party: you contract with your client, and Cauders contracts with you',
   },
   {
     number: '04',
     icon: Globe,
     title: 'Market & Channel Partnerships',
-    subhead: 'Develop opportunities in defined markets and customer segments.',
+    subhead: 'Build a lasting presence in your market.',
     intro:
-      "For established partners who can support Cauders' market development, introduce its capabilities to defined customer segments, or participate in an authorized channel relationship. Any representation, sales authority, reseller permissions, territory, pricing, and commercial responsibilities are agreed separately in writing.",
+      "For established partners who want to bring Cauders' capabilities to a defined region, industry or customer segment over the long term, under a formal partnership.",
     points: [
-      'Ongoing market development, not one-off introductions',
-      'Authority to represent, quote, negotiate, or resell only when explicitly approved in writing',
-      'Territory, pricing, and responsibilities defined per agreement',
+      'Ongoing market development',
+      'Defined territory and focus',
+      'Any representation or resale authority agreed in writing',
     ],
-    accountability: {
-      lead: 'Defined in the agreement',
-      contracting: 'Defined in the agreement',
-      delivery: 'Cauders, for its agreed technical scope',
-    },
+    accountability: 'Client-facing lead and contracting party: defined in the agreement',
   },
 ];
 
@@ -164,74 +185,52 @@ const processSteps: PartnerProcessStep[] = [
   {
     number: '01',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728804/Target_Streamline_Core_zi3exq.png',
-    title: 'Partnership Enquiry',
+    title: 'Tell Us About Your Business',
     description:
-      'Tell us about your business model, the markets you serve, your client relationships, and the capabilities you would bring to a partnership.',
-    meansForYou:
-      'We aim to review partnership enquiries and respond within two business days.',
+      'Share your business model, markets, client relationships and the capabilities you would bring.',
+    meansForYou: 'We aim to review partnership enquiries and respond within two business days.',
   },
   {
     number: '02',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728810/Graph-Document-Infected-Report_Streamline_Covid_hf4rd5.png',
-    title: 'Qualification Conversation',
-    description:
-      'We discuss fit, the most suitable partnership model, target opportunities, and how responsibilities would be divided.',
-    meansForYou:
-      'A clear assessment of whether a partnership makes sense, and in what form.',
+    title: 'Explore the Fit',
+    description: 'We discuss the opportunities you see and the partnership model that suits them.',
+    meansForYou: 'A clear view of how we could work together.',
   },
   {
     number: '03',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728803/Desktop-Code_Streamline_Core_sps9gq.png',
-    title: 'Written Agreement',
-    description:
-      'The partnership structure and commercial terms are documented before the relationship or relevant engagement begins, with confidentiality arrangements in place where protected information will be exchanged.',
-    meansForYou:
-      'Roles, commercial terms, and confidentiality are agreed before any client work begins. Where appropriate, we start with a defined pilot.',
+    title: 'Agree the Terms',
+    description: 'Roles, commercial terms and confidentiality are documented in writing.',
+    meansForYou: 'Both sides know what to expect before client work begins.',
   },
   {
     number: '04',
     icon: 'https://res.cloudinary.com/cauders/image/upload/f_auto,q_auto,w_64/v1792728812/Shield-Check_Streamline_Core_daxhoa.png',
-    title: 'Opportunity Review & Engagement',
-    description:
-      'Potential opportunities are reviewed by Cauders before acceptance. Each accepted engagement receives its own scope, roles, and delivery plan.',
-    meansForYou:
-      'Every engagement identifies who leads, who contracts, and who is responsible for technical delivery.',
+    title: 'Start Working Together',
+    description: 'Begin through an accepted opportunity or agreed delivery engagement.',
+    meansForYou: 'Each engagement has its own scope, roles and delivery plan.',
   },
 ];
 
-const commercialPrinciples = [
+const whiteLabelEntries: { slug: string; summary: string }[] = [
   {
-    title: 'Opportunity Review & Protection',
-    description:
-      'Potential opportunities are reviewed before acceptance. Any agreed lead protection, including its scope, duration, and applicable conditions, is confirmed in writing.',
+    slug: 'smart-building-proptech-platform',
+    summary: 'SaaS platform modernization supporting 36,000+ connected devices.',
   },
   {
-    title: 'Referral Compensation',
-    description:
-      'Based on accepted opportunities, with eligible revenue and exclusions defined in writing. By default, referral commissions are paid from client payments actually collected by Cauders, subject to the applicable agreement.',
+    slug: 'on-demand-delivery-marketplace',
+    summary: 'Unified ordering, vendor management and live dispatch platform.',
   },
   {
-    title: 'White-Label & Channel Arrangements',
-    description:
-      'Subcontracting fees, invoicing, pricing, and margins are separate commercial mechanisms, agreed individually for each arrangement.',
+    slug: 'telecom-core-infrastructure-portal',
+    summary: 'Post-merger customer platform with secure legacy core integration.',
   },
   {
-    title: 'Joint Contributions',
-    description:
-      'When both parties contribute to winning or delivering an engagement, roles and value are agreed for that engagement.',
+    slug: 'global-language-exchange-platform',
+    summary:
+      'Real-time messaging and translation engineering for a mobile platform with 1M+ Google Play downloads.',
   },
-  {
-    title: 'Geography',
-    description:
-      'The markets and contracting arrangements we can support are confirmed during qualification.',
-  },
-];
-
-const whiteLabelSlugs = [
-  'smart-building-proptech-platform',
-  'on-demand-delivery-marketplace',
-  'telecom-core-infrastructure-portal',
-  'global-language-exchange-platform',
 ];
 
 const broaderExperienceSlugs = [
@@ -241,48 +240,51 @@ const broaderExperienceSlugs = [
 
 const partnerFaqs = [
   {
-    question: 'Who is the client-facing lead and contracting party?',
+    question: 'Who leads the client relationship and holds the contract?',
     answer:
       'It depends on the model, as shown on each partnership card, and is confirmed in writing before work begins.',
   },
   {
     question: 'Can software companies partner with Cauders?',
     answer:
-      'Yes. Our Co-Delivery & Reciprocal model is designed for technology companies with complementary specializations.',
+      'Yes. Our Co-Delivery & Reciprocal model is designed for technology companies with complementary specializations, including two-way referrals.',
   },
   {
-    question: 'Can referrals go both ways?',
+    question: 'How does referral compensation work?',
     answer:
-      'Yes. In reciprocal partnerships, both companies can refer qualified opportunities to each other on agreed terms.',
+      'Compensation applies to accepted opportunities. Opportunity registration, how compensation is calculated and when it is paid are agreed in writing during qualification.',
   },
   {
     question: 'Who owns the software and source code?',
     answer:
-      'Source-code handover, intellectual property ownership, and permitted use are defined in the applicable agreement, including the treatment of pre-existing and third-party components.',
+      "Intellectual property ownership, permitted use and source-code handover are defined in each engagement's agreement, including the treatment of pre-existing and third-party components.",
   },
   {
     question: 'Is confidentiality in place when I submit an enquiry?',
     answer:
-      'No. Submitting this form does not create a confidentiality agreement. Confidentiality arrangements are established before protected information is exchanged, through a mutual NDA or the applicable agreement.',
+      'Submitting this form does not create a confidentiality agreement. Protected information is covered by an NDA or the partnership agreement before it is shared.',
   },
   {
     question: 'Do partnerships require exclusivity?',
     answer:
-      'Partnerships are non-exclusive by default. Exclusive arrangements may be negotiated in specific cases under a formal written agreement.',
+      'No. Partnerships are non-exclusive by default. Exclusive arrangements may be negotiated in specific cases under a formal written agreement.',
   },
   {
-    question: 'Is there a standard partner agreement?',
+    question: 'What about maintenance, ongoing support and defect correction?',
     answer:
-      'The partnership structure and commercial terms are documented in a written agreement before the relationship or relevant engagement begins. The applicable documentation depends on the partnership model.',
-  },
-  {
-    question: 'Who provides maintenance after delivery?',
-    answer:
-      'Post-delivery support and maintenance are agreed per engagement and, depending on the model, provided directly by Cauders or through the partner.',
+      'Maintenance, ongoing support and post-handover defect correction are defined for each engagement and, depending on the model, provided directly by Cauders or through the partner.',
   },
 ];
 
-function CaseStudyEvidenceCard({ study }: { study: CaseStudy }) {
+function CaseStudyEvidenceCard({
+  study,
+  summary,
+  badge,
+}: {
+  study: CaseStudy;
+  summary?: string;
+  badge?: string;
+}) {
   return (
     <Link
       href={`/case-studies/${study.slug}`}
@@ -300,7 +302,7 @@ function CaseStudyEvidenceCard({ study }: { study: CaseStudy }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
           <div className="absolute top-3.5 left-3.5 z-10">
             <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-md text-foreground shadow-sm">
-              {study.deliveryContext.badge}
+              {badge ?? study.deliveryContext.badge}
             </span>
           </div>
         </div>
@@ -310,7 +312,7 @@ function CaseStudyEvidenceCard({ study }: { study: CaseStudy }) {
             {study.publicLabel}
           </h4>
           <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed font-normal">
-            {study.deliveryContext.description}
+            {summary ?? study.deliveryContext.description}
           </p>
         </div>
       </div>
@@ -344,9 +346,12 @@ export default function PartnersPageContent() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
 
-  const whiteLabelStudies = whiteLabelSlugs
-    .map((slug) => getCaseStudyBySlug(slug))
-    .filter((study): study is CaseStudy => Boolean(study));
+  const whiteLabelStudies = whiteLabelEntries
+    .map((entry) => {
+      const study = getCaseStudyBySlug(entry.slug);
+      return study ? { study, summary: entry.summary } : null;
+    })
+    .filter((item): item is { study: CaseStudy; summary: string } => Boolean(item));
 
   const broaderExperienceStudies = broaderExperienceSlugs
     .map((slug) => getCaseStudyBySlug(slug))
@@ -380,18 +385,21 @@ export default function PartnersPageContent() {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
     <div className="w-full flex flex-col pb-24 lg:pb-32 text-foreground">
-      {/* BLOCK 1: HERO & OVERVIEW */}
+      {/* 1. HERO SECTION */}
       <section className="relative w-full h-[85vh] sm:h-[90vh] md:h-screen overflow-hidden rounded-b-3xl bg-[#011417]">
         <div className="absolute inset-0 z-0 w-full h-full">
           <Image
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1920"
+            src={optimizeCloudinaryUrl(
+              'https://res.cloudinary.com/cauders/image/upload/v1797171994/Partnership_mgqxqc.jpg',
+              1920
+            )}
             alt="Cauders Strategic Partnerships"
             fill
             priority
@@ -399,8 +407,6 @@ export default function PartnersPageContent() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#011417]/95 via-[#011417]/75 to-[#011417]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#011417] via-transparent to-[#011417]/50" />
         </div>
 
         <div className="relative z-10 flex flex-col justify-center h-full max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8">
@@ -411,20 +417,17 @@ export default function PartnersPageContent() {
 
             <h1 className="tracking-tight text-white mt-4 font-headline lg:leading-[1.1]">
               <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.1] md:leading-[1.1] lg:leading-[1.1]">
-                Complementary Capabilities,
-              </span>
-              <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.1] md:leading-[1.1] lg:leading-[1.1]">
-                Shared Opportunities,
+                Extend Your Capabilities.
               </span>
               <span className={`block mt-2 md:mt-4 ${typography.headingMain}`}>
                 <span className="text-cyan-radial bg-clip-text text-transparent block leading-tight md:leading-tight lg:leading-tight drop-shadow-sm">
-                  Clearly Defined Partnerships.
+                  Deliver More with Cauders.
                 </span>
               </span>
             </h1>
 
             <p className={`mt-6 md:mt-8 ${typography.bodyLarge} text-white w-[95%] max-w-[42rem] font-light leading-relaxed`}>
-              Cauders works with technology companies, consultancies, independent advisors, and business-development professionals to create opportunities across software engineering, applied AI, workflow automation, and digital products. Every partnership is built around what each side contributes and who is responsible for what.
+              Cauders partners with technology companies, consultancies, independent advisors and business-development professionals to bring software engineering, applied AI and automation into client engagements and markets. Through referrals, co-delivery, white-label engineering and market partnerships, we combine complementary strengths and create business together.
             </p>
 
             <div className="mt-8 md:mt-12 flex flex-wrap items-center gap-4">
@@ -432,7 +435,7 @@ export default function PartnersPageContent() {
                 href="#apply"
                 className="px-8 py-3.5 rounded-full bg-zinc-gradient text-white text-sm font-medium hover:opacity-95 transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2"
               >
-                <span>Start a Partnership Conversation</span>
+                <span>Become a Partner</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
@@ -446,6 +449,7 @@ export default function PartnersPageContent() {
         </div>
       </section>
 
+      {/* 2. WHY PARTNER WITH CAUDERS */}
       <section id="overview" className="py-16 md:py-24 bg-transparent relative z-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
@@ -455,36 +459,27 @@ export default function PartnersPageContent() {
                   <ArrowBadge href="#overview" text="Why Partner With Cauders" variant="black" className="mb-4" />
                   <SectionHeading
                     lines={[
-                      'Built Around What Each Side',
-                      '<span class="text-cyan-gradient font-medium inline-block">Brings to the Table</span>',
+                      'What a Partnership With',
+                      'Cauders <span class="text-cyan-gradient font-medium inline-block">Makes Possible</span>',
                     ]}
                   />
                 </div>
-                <div className="space-y-5 mt-6">
+                <div className="mt-6">
                   <p className={`text-foreground/80 font-normal ${typography.bodyBase} leading-relaxed`}>
-                    Cauders brings software engineering, applied AI, workflow automation, and digital product delivery. Our partners contribute complementary strengths, which may include established client relationships, market access, industry expertise, specialist capabilities, or additional delivery resources.
-                  </p>
-                  <p className={`text-foreground/80 font-normal ${typography.bodyBase} leading-relaxed`}>
-                    We structure each relationship around the opportunity, the capabilities each side contributes, and the responsibilities agreed for the engagement.
+                    Cauders is a software engineering company with a multidisciplinary engineering team. Our partners use that capability to serve their clients and markets more fully.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-8 pt-8 mt-8 border-t border-border">
-                    <div>
-                      <p className="text-2xl md:text-3xl font-bold font-headline text-foreground mb-1.5">Defined Roles</p>
-                      <p className="text-sm sm:text-base text-foreground/80 font-medium">Agreed for Every Engagement</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl md:text-3xl font-bold font-headline text-foreground mb-1.5">Confidentiality</p>
-                      <p className="text-sm sm:text-base text-foreground/80 font-medium">Arrangements Established Before Protected Information Is Shared</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl md:text-3xl font-bold font-headline text-foreground mb-1.5">Non-Exclusive</p>
-                      <p className="text-sm sm:text-base text-foreground/80 font-medium">By Default</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl md:text-3xl font-bold font-headline text-foreground mb-1.5">Full Lifecycle</p>
-                      <p className="text-sm sm:text-base text-foreground/80 font-medium">Software, AI &amp; Automation Delivery</p>
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 pt-8 mt-8 border-t border-border">
+                    {partnerBenefits.map((benefit) => (
+                      <div key={benefit.title}>
+                        <h3 className="text-lg font-semibold font-headline text-foreground mb-1.5">
+                          {benefit.title}
+                        </h3>
+                        <p className="text-sm text-foreground/75 leading-relaxed">
+                          {benefit.description}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </ScrollFadeIn>
@@ -494,8 +489,11 @@ export default function PartnersPageContent() {
               <ScrollFadeIn direction="left" delay={200}>
                 <div className="relative aspect-square md:aspect-[4/3] w-full rounded-3xl overflow-hidden border border-primary/20 shadow-2xl">
                   <Image
-                    src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&q=80&w=1200"
-                    alt="Strategic Partnerships"
+                    src={optimizeCloudinaryUrl(
+                      'https://res.cloudinary.com/cauders/image/upload/v1797172463/partner-with-cauders_kxvwmv.jpg',
+                      1200
+                    )}
+                    alt="Why Partner With Cauders"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -508,50 +506,60 @@ export default function PartnersPageContent() {
         </div>
       </section>
 
-      {/* BLOCK 2: WHO WE PARTNER WITH */}
-      <section id="profiles" className="py-16 md:py-20 bg-zinc-50/70 border-y border-border/40 relative z-10">
+      {/* 3. WHO WE WORK WITH */}
+      <section
+        id="profiles"
+        className="py-16 md:py-20 bg-transparent relative z-10 overflow-hidden"
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-6xl mx-auto mb-10 sm:mb-12">
             <ScrollFadeIn>
               <ArrowBadge href="#profiles" text="Partner Profiles" variant="black" className="mb-4" />
             </ScrollFadeIn>
             <SectionHeading
               align="center"
-              lines={['Who We <span class="text-cyan-gradient font-medium inline-block">Partner With</span>']}
-              subheading="Different businesses work with Cauders in different ways. These are the partner profiles we most often collaborate with."
-              subheadingMaxWidth="max-w-2xl"
+              lines={['Built for <span class="text-cyan-gradient font-medium">Complementary Businesses</span>']}
+              headingClassName="lg:whitespace-nowrap"
+              subheading="We value established relationships, market understanding, complementary expertise and the ability to identify genuine business opportunities."
+              subheadingMaxWidth="max-w-3xl"
             />
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {partnerProfiles.map((profile, idx) => (
-              <ScrollFadeIn key={profile.title} delay={idx * 80} className="h-full">
-                <div className="rounded-3xl bg-white border border-border/50 p-6 sm:p-7 h-full shadow-[0_6px_24px_rgba(0,0,0,0.04)] flex flex-col justify-between">
-                  <div>
-                    <span className="inline-block text-xs font-mono font-semibold text-darkTeal mb-3">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-semibold font-headline text-foreground tracking-tight mb-2.5">
-                      {profile.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed font-normal">
-                      {profile.description}
-                    </p>
+        <div className="relative w-full overflow-hidden motion-reduce:overflow-x-auto py-6">
+          <div className="flex w-max animate-marquee-scroll items-stretch">
+            {[0, 1].map((copyIdx) => (
+              <div
+                key={copyIdx}
+                aria-hidden={copyIdx === 1}
+                className={
+                  copyIdx === 1
+                    ? 'flex items-stretch gap-4 sm:gap-5 pr-4 sm:pr-5 motion-reduce:hidden'
+                    : 'flex items-stretch gap-4 sm:gap-5 pr-4 sm:pr-5'
+                }
+              >
+                {partnerProfiles.map((profile) => (
+                  <div
+                    key={`${copyIdx}-${profile.title}`}
+                    className="w-[240px] sm:w-[265px] lg:w-[285px] shrink-0 flex"
+                  >
+                    <InfoCard
+                      icon={profile.icon}
+                      title={profile.title}
+                      description={profile.description}
+                      lineClamp="none"
+                      compact
+                      className="p-5 min-h-[168px] w-full"
+                    />
                   </div>
-                </div>
-              </ScrollFadeIn>
+                ))}
+              </div>
             ))}
           </div>
-
-          <ScrollFadeIn delay={200}>
-            <p className="mt-10 text-center text-sm sm:text-base text-foreground/80 max-w-3xl mx-auto leading-relaxed">
-              What matters is the value a partnership can create, whether that&apos;s qualified opportunities, complementary skills, or market access, not the size of a network. Where a relationship involves ongoing collaboration or joint delivery, we may begin with a defined pilot. Referral arrangements can begin with an individually qualified and accepted opportunity.
-            </p>
-          </ScrollFadeIn>
         </div>
       </section>
 
-      {/* BLOCK 3: PARTNERSHIP MODELS */}
+      {/* 4. PARTNERSHIP MODELS */}
       <section id="models" className="py-12">
         <GradientContainer className="py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-[95rem] mx-auto">
@@ -561,10 +569,10 @@ export default function PartnersPageContent() {
               </ScrollFadeIn>
               <SectionHeading
                 align="center"
-                lines={['Four Ways to Work With Cauders']}
+                lines={['Four Ways to Grow Together']}
                 headingClassName="!text-white"
                 subheadingClassName="!text-white/90 max-w-3xl mx-auto"
-                subheading="Each model defines the client-facing lead, the contracting party, and technical delivery responsibility. Choose the model that fits, or talk to us if your situation spans more than one."
+                subheading="Choose the model that fits your business, or talk to us if your situation spans more than one."
               />
             </div>
 
@@ -608,20 +616,9 @@ export default function PartnersPageContent() {
                       </div>
 
                       <div className="pt-4 mt-5 border-t border-white/20">
-                        <dl className="space-y-2 text-xs sm:text-[0.825rem]">
-                          <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                            <dt className="text-white/65 shrink-0">Client-facing lead</dt>
-                            <dd className="text-white font-medium sm:text-right">{model.accountability.lead}</dd>
-                          </div>
-                          <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                            <dt className="text-white/65 shrink-0">Contracting party</dt>
-                            <dd className="text-white font-medium sm:text-right">{model.accountability.contracting}</dd>
-                          </div>
-                          <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                            <dt className="text-white/65 shrink-0">Technical delivery responsibility</dt>
-                            <dd className="text-white font-medium sm:text-right">{model.accountability.delivery}</dd>
-                          </div>
-                        </dl>
+                        <p className="text-xs sm:text-[0.825rem] text-white/80 leading-relaxed">
+                          {model.accountability}
+                        </p>
                       </div>
                     </div>
 
@@ -639,10 +636,6 @@ export default function PartnersPageContent() {
               ))}
             </div>
 
-            <p className="mt-10 text-center text-xs sm:text-sm text-white/85 max-w-3xl mx-auto leading-relaxed">
-              Every engagement identifies the client-facing lead, contracting party, technical delivery responsibilities, and escalation process. In partner-led engagements, the partner manages its client relationship while Cauders remains responsible for its agreed technical scope.
-            </p>
-
             <div className="mt-10 text-center">
               <Link
                 href="#apply"
@@ -655,97 +648,18 @@ export default function PartnersPageContent() {
         </GradientContainer>
       </section>
 
-      {/* BLOCK 4: COMMERCIAL FRAMEWORK & PROCESS */}
-      <section id="how-it-works" className="py-20 lg:py-24 relative z-10">
+      {/* 5. EXPERIENCE AND CREDIBILITY */}
+      <section id="experience" className="py-16 md:py-20 bg-transparent relative z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
-            <ArrowBadge href="#how-it-works" text="Commercial Framework" variant="black" className="mb-4" />
-            <SectionHeading
-              align="center"
-              lines={['How Partnerships <span class="text-cyan-gradient font-medium inline-block">Are Structured</span>']}
-              subheading="Commercial terms are documented in writing before a relationship or engagement begins. These are the principles we follow."
-              subheadingMaxWidth="max-w-2xl"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
-            {processSteps.map((step, idx) => (
-              <ScrollFadeIn key={step.number} delay={idx * 100} className="h-full">
-                <div className="group relative rounded-3xl bg-white text-zinc-900 border border-zinc-200/80 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
-                  <div className="p-6 sm:p-8 pb-5 sm:pb-6">
-                    <div className="flex items-center justify-between mb-4 sm:mb-5">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-darkTeal flex items-center justify-center shadow-md flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-                        <Image
-                          src={step.icon}
-                          alt={step.title}
-                          width={26}
-                          height={26}
-                          sizes="28px"
-                          className="w-6 h-6 sm:w-7 sm:h-7 object-contain brightness-0 invert"
-                        />
-                      </div>
-
-                      <span className="font-headline font-medium text-4xl sm:text-5xl lg:text-6xl text-zinc-300 select-none tracking-tight">
-                        {step.number}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-headline font-semibold text-black !text-black tracking-tight mb-2 sm:mb-2.5">
-                      {step.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal">
-                      {step.description}
-                    </p>
-                  </div>
-
-                  <div className="bg-[#F8FAF9] border-t border-zinc-100 px-6 sm:px-8 py-4 sm:py-5">
-                    <span className="block text-xs font-headline font-semibold text-darkTeal mb-1 tracking-wide">
-                      What this means for you:
-                    </span>
-                    <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-normal">
-                      {step.meansForYou}
-                    </p>
-                  </div>
-                </div>
-              </ScrollFadeIn>
-            ))}
-          </div>
-
-          <div className="max-w-6xl mx-auto mt-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {commercialPrinciples.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-border/60 bg-white p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
-                >
-                  <h4 className="text-sm sm:text-base font-headline font-semibold text-foreground mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed font-normal">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 text-center text-xs sm:text-sm text-foreground/65 max-w-2xl mx-auto">
-              This page describes how Cauders approaches partnerships. It is not an offer or a partner agreement. Binding terms exist only in a signed written agreement.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* BLOCK 5: ENGINEERING EXPERIENCE & PARTNERSHIP DELIVERY */}
-      <section id="experience" className="py-16 md:py-20 bg-zinc-50/70 border-y border-border/40 relative z-10">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
+          <div className="text-center max-w-6xl mx-auto mb-12 sm:mb-14">
             <ScrollFadeIn>
               <ArrowBadge href="#experience" text="Delivery Evidence" variant="black" className="mb-4" />
             </ScrollFadeIn>
             <SectionHeading
               align="center"
-              lines={['Engineering Experience &amp; <span class="text-cyan-gradient font-medium inline-block">Partnership Delivery</span>']}
-              subheading="Every partnership model relies on Cauders' engineering capability. Below is work delivered through white-labeled engagements, shown separately from our broader engineering experience."
+              lines={['Engineering <span class="text-cyan-gradient font-medium">Partners Can Stand Behind</span>']}
+              headingClassName="lg:whitespace-nowrap"
+              subheading="Explore selected white-label engineering engagements delivered by members of the Cauders technical team, alongside broader engineering experience from internal capabilities and prior team work."
               subheadingMaxWidth="max-w-3xl"
             />
           </div>
@@ -753,11 +667,16 @@ export default function PartnersPageContent() {
           <div className="max-w-7xl mx-auto space-y-14">
             <div>
               <h3 className="text-lg sm:text-xl font-headline font-semibold text-foreground mb-6">
-                White-Label Engineering Delivery
+                White-Label Engagements
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-                {whiteLabelStudies.map((study) => (
-                  <CaseStudyEvidenceCard key={study.id} study={study} />
+                {whiteLabelStudies.map(({ study, summary }) => (
+                  <CaseStudyEvidenceCard
+                    key={study.id}
+                    study={study}
+                    summary={summary}
+                    badge="White-Label Engagement"
+                  />
                 ))}
               </div>
             </div>
@@ -786,11 +705,81 @@ export default function PartnersPageContent() {
         </div>
       </section>
 
-      {/* BLOCK 6: FAQ & PARTNERSHIP ENQUIRY */}
+      {/* 6. HOW TO GET STARTED */}
+      <section id="how-it-works" className="py-20 lg:py-24 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col items-start text-left">
+              <ScrollFadeIn>
+                <ArrowBadge href="#how-it-works" text="Getting Started" variant="black" className="mb-4" />
+                <SectionHeading
+                  align="left"
+                  lines={[
+                    'From First Conversation',
+                    '<span class="text-cyan-gradient font-medium inline-block">to First Engagement</span>',
+                  ]}
+                  subheading="A straightforward path to working together."
+                />
+                <p className="mt-6 text-xs sm:text-sm text-foreground/70 leading-relaxed max-w-md">
+                  Referral compensation, opportunity registration and payment arrangements are agreed for each partnership and documented in writing. White-label, co-delivery and channel engagements follow their own commercial structures.
+                </p>
+              </ScrollFadeIn>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-6 items-stretch">
+                {processSteps.map((step, idx) => (
+                  <ScrollFadeIn key={step.number} delay={idx * 100} className="h-full">
+                    <div className="group relative rounded-3xl bg-white text-zinc-900 border border-zinc-200/80 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.06)] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
+                      <div className="p-6 pb-5">
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-darkTeal flex items-center justify-center shadow-md flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                            <Image
+                              src={step.icon}
+                              alt={step.title}
+                              width={26}
+                              height={26}
+                              sizes="28px"
+                              className="w-6 h-6 sm:w-7 sm:h-7 object-contain brightness-0 invert"
+                            />
+                          </div>
+
+                          <span className="font-headline font-medium text-4xl lg:text-5xl text-zinc-300 select-none tracking-tight">
+                            {step.number}
+                          </span>
+                        </div>
+
+                        <h3 className="text-xl font-headline font-semibold text-black !text-black tracking-tight mb-2">
+                          {step.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal">
+                          {step.description}
+                        </p>
+                      </div>
+
+                      <div className="bg-[#F8FAF9] border-t border-zinc-100 px-6 py-4">
+                        <span className="block text-xs font-headline font-semibold text-darkTeal mb-1 tracking-wide">
+                          What this means for you:
+                        </span>
+                        <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-normal">
+                          {step.meansForYou}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollFadeIn>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ & ENQUIRY */}
       <section id="faq" className="py-16 md:py-20 relative z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 lg:sticky lg:top-32">
               <ScrollFadeIn>
                 <ArrowBadge href="#faq" text="Partnership FAQ" variant="black" className="mb-4" />
                 <SectionHeading
@@ -837,10 +826,10 @@ export default function PartnersPageContent() {
                 <ArrowBadge href="#apply" text="Start the Conversation" variant="black" className="mb-4" />
                 <SectionHeading
                   lines={[
-                    'Become a Cauders',
-                    '<span class="text-cyan-gradient font-medium inline-block">Partner</span>',
+                    'Explore a Partnership',
+                    '<span class="text-cyan-gradient font-medium inline-block">with Cauders</span>',
                   ]}
-                  subheading="Tell us about your business and what you would bring to a partnership. We aim to review partnership enquiries and respond within two business days."
+                  subheading="Tell us about your business and the opportunities you see. We aim to review partnership enquiries and respond within two business days."
                 />
 
                 <div className="mt-8 grid grid-cols-1 gap-y-7">
@@ -848,23 +837,11 @@ export default function PartnersPageContent() {
                     <div className="flex items-center gap-3">
                       <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
                       <h3 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
-                        Access to Senior Engineers
+                        Direct Access to Senior Engineers
                       </h3>
                     </div>
                     <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
-                      Our engineering leads participate in scoping and technical discussions where an opportunity requires it.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-3">
-                      <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
-                      <h3 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
-                        Terms Agreed in Writing
-                      </h3>
-                    </div>
-                    <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
-                      Roles, compensation or pricing, confidentiality, and IP are documented before client work begins.
+                      For approved opportunities, our engineering leads join technical discussions, solution scoping and effort assessment.
                     </p>
                   </div>
 
@@ -876,7 +853,19 @@ export default function PartnersPageContent() {
                       </h3>
                     </div>
                     <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
-                      Technical scoping, effort estimates, and solution outlines for qualified opportunities, with timelines agreed per opportunity.
+                      Technical discovery, effort assessment and solution outlines for approved opportunities.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2.5 h-2.5 rounded-full bg-darkTeal shrink-0" />
+                      <h3 className="font-headline font-semibold text-base sm:text-lg text-foreground tracking-tight">
+                        Clear Terms From the Start
+                      </h3>
+                    </div>
+                    <p className="text-sm text-foreground/75 pl-[22px] leading-relaxed font-normal max-w-md">
+                      Roles, commercial terms, confidentiality and IP are agreed before client work begins.
                     </p>
                   </div>
                 </div>
@@ -956,7 +945,7 @@ export default function PartnersPageContent() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label htmlFor="email" className="text-xs font-medium text-white/90">
-                              Work Email *
+                              Email Address *
                             </label>
                             <input
                               required
@@ -967,7 +956,7 @@ export default function PartnersPageContent() {
                               value={formData.email}
                               onChange={handleChange}
                               className="w-full px-5 py-3 rounded-full border border-white/20 bg-black/20 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm"
-                              placeholder="jane@company.com"
+                              placeholder="jane@example.com"
                             />
                           </div>
                           <div className="space-y-2">
@@ -1026,66 +1015,102 @@ export default function PartnersPageContent() {
                             <label htmlFor="partnerType" className="text-xs font-medium text-white/90">
                               Which Best Describes You? *
                             </label>
-                            <select
+                            <Select
                               required
-                              id="partnerType"
                               name="partnerType"
                               value={formData.partnerType}
-                              onChange={handleChange}
-                              className="w-full px-5 py-3 rounded-full border border-white/20 bg-[#003431] text-white focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm"
+                              onValueChange={(value) => setFormData((prev) => ({ ...prev, partnerType: value }))}
                             >
-                              <option value="" disabled className="bg-[#003431] text-white/60">
-                                Select an option
-                              </option>
-                              <option value="Software / Technology Company" className="bg-[#003431] text-white">
-                                Software / Technology Company
-                              </option>
-                              <option value="Agency or Consultancy" className="bg-[#003431] text-white">
-                                Agency or Consultancy
-                              </option>
-                              <option value="Independent Advisor or Consultant" className="bg-[#003431] text-white">
-                                Independent Advisor or Consultant
-                              </option>
-                              <option value="Business-Development Professional" className="bg-[#003431] text-white">
-                                Business-Development Professional
-                              </option>
-                              <option value="Other" className="bg-[#003431] text-white">
-                                Other
-                              </option>
-                            </select>
+                              <SelectTrigger
+                                id="partnerType"
+                                className="w-full h-auto px-5 py-3 rounded-full border border-white/20 bg-black/20 hover:bg-black/30 hover:border-white/35 text-white data-[placeholder]:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 transition-all text-sm [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-white/75 [&>svg]:opacity-100 [&>svg]:shrink-0 [&>svg]:ml-2"
+                              >
+                                <SelectValue placeholder="Select an option" />
+                              </SelectTrigger>
+                              <SelectContent className="rounded-2xl border border-white/20 bg-[#012927]/95 backdrop-blur-xl text-white shadow-2xl p-1.5">
+                                <SelectItem
+                                  value="Software / Technology Company"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Software / Technology Company
+                                </SelectItem>
+                                <SelectItem
+                                  value="Agency or Consultancy"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Agency or Consultancy
+                                </SelectItem>
+                                <SelectItem
+                                  value="Independent Advisor or Consultant"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Independent Advisor or Consultant
+                                </SelectItem>
+                                <SelectItem
+                                  value="Business-Development Professional"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Business-Development Professional
+                                </SelectItem>
+                                <SelectItem
+                                  value="Other"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Other
+                                </SelectItem>
+                              </SelectContent>
+                            </Select>
                           </div>
 
                           <div className="space-y-2">
                             <label htmlFor="model" className="text-xs font-medium text-white/90">
                               Partnership Model of Interest *
                             </label>
-                            <select
+                            <Select
                               required
-                              id="model"
                               name="model"
                               value={formData.model}
-                              onChange={handleChange}
-                              className="w-full px-5 py-3 rounded-full border border-white/20 bg-[#003431] text-white focus:outline-none focus:ring-2 focus:ring-primary transition-all text-sm"
+                              onValueChange={(value) => setFormData((prev) => ({ ...prev, model: value }))}
                             >
-                              <option value="" disabled className="bg-[#003431] text-white/60">
-                                Select a model
-                              </option>
-                              <option value="Referral & Introduction" className="bg-[#003431] text-white">
-                                Referral &amp; Introduction
-                              </option>
-                              <option value="Co-Delivery & Reciprocal" className="bg-[#003431] text-white">
-                                Co-Delivery &amp; Reciprocal
-                              </option>
-                              <option value="White-Label Engineering" className="bg-[#003431] text-white">
-                                White-Label Engineering
-                              </option>
-                              <option value="Market & Channel" className="bg-[#003431] text-white">
-                                Market &amp; Channel
-                              </option>
-                              <option value="Not Sure Yet" className="bg-[#003431] text-white">
-                                Not Sure Yet
-                              </option>
-                            </select>
+                              <SelectTrigger
+                                id="model"
+                                className="w-full h-auto px-5 py-3 rounded-full border border-white/20 bg-black/20 hover:bg-black/30 hover:border-white/35 text-white data-[placeholder]:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 transition-all text-sm [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-white/75 [&>svg]:opacity-100 [&>svg]:shrink-0 [&>svg]:ml-2"
+                              >
+                                <SelectValue placeholder="Select a model" />
+                              </SelectTrigger>
+                              <SelectContent className="rounded-2xl border border-white/20 bg-[#012927]/95 backdrop-blur-xl text-white shadow-2xl p-1.5">
+                                <SelectItem
+                                  value="Referral & Introduction"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Referral &amp; Introduction
+                                </SelectItem>
+                                <SelectItem
+                                  value="Co-Delivery & Reciprocal"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Co-Delivery &amp; Reciprocal
+                                </SelectItem>
+                                <SelectItem
+                                  value="White-Label Engineering"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  White-Label Engineering
+                                </SelectItem>
+                                <SelectItem
+                                  value="Market & Channel"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Market &amp; Channel
+                                </SelectItem>
+                                <SelectItem
+                                  value="Not sure yet"
+                                  className="rounded-xl py-2.5 pl-9 pr-4 text-sm text-white/90 cursor-pointer focus:bg-primary/20 focus:text-white data-[state=checked]:text-primary transition-colors"
+                                >
+                                  Not sure yet
+                                </SelectItem>
+                              </SelectContent>
+                            </Select>
                           </div>
                         </div>
 

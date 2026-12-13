@@ -542,6 +542,22 @@ html.lenis, html.lenis body {
   .border-cyan-gradient {
     border-image: linear-gradient(to right, hsl(var(--primary)), #003B38) 1;
   }
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .animate-marquee-scroll {
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+  }
+  .animate-marquee-scroll:hover {
+    animation-play-state: paused;
+  }
 }
 
 /* Accessible Reduced Motion Support (WCAG 2.2 Level AAA) */
@@ -553,6 +569,10 @@ html.lenis, html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .animate-marquee-scroll {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

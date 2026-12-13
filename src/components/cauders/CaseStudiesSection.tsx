@@ -148,7 +148,7 @@ export const defaultCaseStudies: CaseStudyItem[] = [
     title: 'Offline-Resilient Cognitive Training & Social Wellness Mobile Application',
     description:
       'Cross-platform Flutter application with local SQLite caching for zero-connectivity brain training, synchronized leaderboards, and high-frequency telemetry.',
-    outcome: '+40% 30-day retention lift and 1,000+ daily workouts via local-first caching',
+    outcome: 'Streak-based engagement mechanics and offline-first workout synchronization via local SQLite caching',
     clientName: 'Cognitive Health & Wellness Startup',
     isNda: true,
     icon: Activity,

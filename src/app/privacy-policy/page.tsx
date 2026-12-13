@@ -46,7 +46,7 @@ const policySections: PolicySectionItem[] = [
           <div>
             <h3 className="font-semibold text-zinc-900 text-base mb-1">Contact and project inquiries</h3>
             <p>
-              When you contact us through our website (/contact, homepage contact form, or /partners), we collect your name, work email address, phone number if provided, company name, job title, company size, service interests, and details of your project or inquiry.
+              When you contact us through our website (/contact, homepage contact form, or /partners), we collect your name, email address, phone number if provided, company name, job title, company size, service interests, and details of your project or inquiry.
             </p>
             <p className="mt-1">
               For partnership enquiries (/partners), we additionally collect your business type, website or professional profile, the markets you serve, the partnership model you are interested in, the capabilities you would contribute, and your collaboration goals.

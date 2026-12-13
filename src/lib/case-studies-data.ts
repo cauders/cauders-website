@@ -586,7 +586,7 @@ export const caseStudiesData: CaseStudy[] = [
       'Microservice Backend Powered by Node.js, Redis Pub/Sub & Firebase',
     ],
     metrics: [
-      { label: '30-Day Retention', value: '+40% Lift' },
+      { label: 'Engagement Model', value: 'Streaks & Leaderboards' },
       { label: 'Daily Workouts', value: '1,000+ Completed' },
       { label: 'Offline Caching', value: 'Local-First SQLite' },
       { label: 'State Sync', value: 'Asynchronous' },
@@ -625,7 +625,7 @@ export const caseStudiesData: CaseStudy[] = [
       description:
         'The application established an accessible approach to daily cognitive wellness, combining reliable offline play with addictive community engagement.',
       impactList: [
-        'Drove a 40% increase in 30-day user retention through the combination of gamified streak mechanics and leaderboards.',
+        'Supported recurring user engagement through gamified streak mechanics, friend challenges, and real-time leaderboards.',
         'Processed over 1,000 daily cognitive workouts supported by offline-first local SQL caching with automatic cloud reconnection synchronization.',
         'Delivered completely seamless offline play, enabling users to train anywhere without connectivity constraints.',
       ],
