@@ -6,6 +6,100 @@ import GetAQuote from './GetAQuote';
 import ServicesHero from './ServicesHero';
 import DarkTealButton from './DarkTealButton';
 import SectionHeading from './SectionHeading';
+
+const serviceDirectory = [
+  {
+    label: 'Cloud & Digital Transformation',
+    href: '/services/cloud-digital-transformation',
+    items: [
+      { label: 'Platform Modernization', href: '/services/cloud-digital-transformation/cloud-transformation' },
+      { label: 'Digital Consulting & Strategy', href: '/services/cloud-digital-transformation/digital-consulting-strategy' },
+      { label: 'Business Applications', href: '/services/cloud-digital-transformation/business-applications' },
+    ],
+  },
+  {
+    label: 'Quality Assurance & Cybersecurity',
+    href: '/services/quality-assurance-cybersecurity',
+    items: [
+      { label: 'Quality Assurance', href: '/services/quality-assurance-cybersecurity/quality-assurance' },
+      { label: 'Software Testing', href: '/services/quality-assurance-cybersecurity/software-testing' },
+      { label: 'Cybersecurity & Compliance', href: '/services/quality-assurance-cybersecurity/cybersecurity-compliance' },
+    ],
+  },
+  {
+    label: 'Software Solutions',
+    href: '/services/software-solutions',
+    items: [
+      { label: 'Web Application Development', href: '/services/software-solutions/web-development' },
+      { label: 'Mobile App Development', href: '/services/software-solutions/mobile-app-development' },
+      { label: 'Custom Software Development', href: '/services/software-solutions/custom-software-development' },
+      { label: 'SaaS Development', href: '/services/software-solutions/saas-development' },
+    ],
+  },
+  {
+    label: 'Design & Digital Commerce',
+    href: '/services/design-digital-commerce',
+    items: [
+      { label: 'UI/UX & Product Design', href: '/services/design-digital-commerce/ui-ux-design' },
+    ],
+  },
+  {
+    label: 'Maintenance & Support',
+    href: '/services/maintenance-support',
+    items: [
+      { label: 'Application Maintenance & Support', href: '/services/maintenance-support/application-maintenance-support' },
+    ],
+  },
+  {
+    label: 'Staff Augmentation',
+    href: '/services/staff-augmentation',
+    items: [
+      { label: 'Dedicated Teams & Offshoring', href: '/services/staff-augmentation/staff-augmentation-offshoring' },
+    ],
+  },
+  {
+    label: 'AI Product Engineering',
+    href: '/ai/ai-product-engineering',
+    items: [
+      { label: 'Custom AI & Machine Learning', href: '/ai/ai-product-engineering/custom-ai-development' },
+      { label: 'Machine Learning Solutions', href: '/ai/ai-product-engineering/machine-learning-solutions' },
+      { label: 'AI Integration & APIs', href: '/ai/ai-product-engineering/ai-integration-apis' },
+    ],
+  },
+  {
+    label: 'AI Strategy & Advisory',
+    href: '/ai/ai-strategy-advisory',
+    items: [
+      { label: 'AI Strategy & Readiness', href: '/ai/ai-strategy-advisory/ai-roadmapping-consulting' },
+      { label: 'AI Readiness Assessments', href: '/ai/ai-strategy-advisory/ai-readiness-assessments' },
+    ],
+  },
+  {
+    label: 'Data & Intelligent Automation',
+    href: '/ai/data-intelligent-automation',
+    items: [
+      { label: 'Data Engineering & Analytics', href: '/ai/data-intelligent-automation/data-modernization-analytics' },
+      { label: 'Intelligent Process Automation', href: '/ai/data-intelligent-automation/automation-custom-applications' },
+    ],
+  },
+  {
+    label: 'Enterprise AI & Governance',
+    href: '/ai/enterprise-ai-governance',
+    items: [
+      { label: 'Corporate AI Automation', href: '/ai/enterprise-ai-governance/corporate-ai-automation' },
+      { label: 'AI Security & Compliance', href: '/ai/enterprise-ai-governance/ai-security-compliance' },
+    ],
+  },
+  {
+    label: 'Generative AI & LLMs',
+    href: '/ai/generative-ai-llms',
+    items: [
+      { label: 'Generative AI & LLM Applications', href: '/ai/generative-ai-llms/generative-ai-solutions' },
+      { label: 'AI Agents & Autonomous Workflows', href: '/ai/generative-ai-llms/autonomous-ai-agents' },
+      { label: 'Rapid AI Prototyping (MVP)', href: '/ai/generative-ai-llms/rapid-ai-prototyping' },
+    ],
+  },
+];
 import ScrollFadeIn from './ScrollFadeIn';
 
 interface ServiceItem {
@@ -242,6 +336,30 @@ export default function AllServicesPage() {
           </section>
         ))}
       </div>
+
+      <nav aria-label="Service directory" className="max-w-[95rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <details className="border-y border-border py-5">
+          <summary className="cursor-pointer font-headline text-xl font-semibold text-foreground hover:text-primary">
+            Browse all engineering services
+          </summary>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceDirectory.map((category) => (
+              <div key={category.href}>
+                <h2 className="font-semibold text-foreground">
+                  <Link prefetch={false} href={category.href} className="hover:underline">{category.label}</Link>
+                </h2>
+                <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
+                  {category.items.map((item) => (
+                    <li key={item.href}>
+                      <Link prefetch={false} href={item.href} className="hover:text-primary hover:underline">{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      </nav>
 
       {/* 3. Industries We Serve Section */}
       <section className="py-20 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 bg-transparent">
