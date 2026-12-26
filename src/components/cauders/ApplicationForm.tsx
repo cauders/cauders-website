@@ -49,12 +49,11 @@ const applicationFormSchema = z.object({
   email: z.string().trim().email({ message: 'Please enter a valid email address.' }),
   phone: z.string().trim().optional(),
   portfolioUrl: z
-    .preprocess(
-      normalizeOptionalUrl,
-      z.union([z.string().url({ message: 'Please enter a valid URL.' }), z.literal('')])
-    )
+    .string()
+    .transform(normalizeOptionalUrl)
+    .pipe(z.union([z.string().url({ message: 'Please enter a valid URL.' }), z.literal('')]))
     .optional(),
-  position: z.string({ required_error: 'Please select a position.' }).min(1, { message: 'Please select a position.' }),
+  position: z.string({ error: 'Please select a position.' }).min(1, { message: 'Please select a position.' }),
   message: z.string().trim().min(10, { message: 'Your cover message must be at least 10 characters.' }),
   resume: z
     .any()

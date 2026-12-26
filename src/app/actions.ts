@@ -275,7 +275,7 @@ const feedbackFormSchema = z.object({
   name: z.string().trim().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().trim().email({ message: 'Please enter a valid email address.' }),
   type: z.enum(['bug', 'suggestion', 'praise', 'other'], {
-    required_error: 'You need to select a feedback type.',
+    error: 'You need to select a feedback type.',
   }),
   message: z.string().trim().min(10, { message: 'Message must be at least 10 characters.' }),
   file: z
