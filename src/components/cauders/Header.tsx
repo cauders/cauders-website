@@ -28,7 +28,7 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const headerRef = useRef<HTMLElement>(null);
   const prefetchedRoutesRef = useRef<Set<string>>(new Set());
 

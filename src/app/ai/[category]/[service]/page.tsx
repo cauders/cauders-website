@@ -25,12 +25,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { category: string; service: string };
+  params: Promise<{ category: string; service: string }>;
 }): Promise<Metadata> {
-  const category = getAiCategoryBySlug(params.category);
-  const service = category?.services.find((s) => s.slug === params.service);
-  const serviceData = detailedServices[params.service];
-  const canonicalPath = `/ai/${params.category}/${params.service}`;
+  const { category: categorySlug, service: serviceSlug } = await params;
+  const category = getAiCategoryBySlug(categorySlug);
+  const service = category?.services.find((s) => s.slug === serviceSlug);
+  const serviceData = detailedServices[serviceSlug];
+  const canonicalPath = `/ai/${categorySlug}/${serviceSlug}`;
 
   if (!category || !service || !serviceData) {
     return {
@@ -56,18 +57,19 @@ export async function generateMetadata({
   });
 }
 
-export default function Page({
+export default async function Page({
   params,
 }: {
-  params: { category: string; service: string };
+  params: Promise<{ category: string; service: string }>;
 }) {
-  const category = getAiCategoryBySlug(params.category);
+  const { category: categorySlug, service: serviceSlug } = await params;
+  const category = getAiCategoryBySlug(categorySlug);
 
   if (!category) {
     notFound();
   }
 
-  const service = category.services.find((s) => s.slug === params.service);
+  const service = category.services.find((s) => s.slug === serviceSlug);
 
   if (!service) {
     notFound();

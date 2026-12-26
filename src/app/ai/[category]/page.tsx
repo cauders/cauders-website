@@ -14,9 +14,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }): Promise<Metadata> {
-  const category = getAiCategoryBySlug(params.category);
+  const { category: categorySlug } = await params;
+  const category = getAiCategoryBySlug(categorySlug);
   if (!category) {
     return {
       title: 'AI Category Not Found',
@@ -31,8 +32,13 @@ export async function generateMetadata({
   });
 }
 
-export default function Page({ params }: { params: { category: string } }) {
-  const category = getAiCategoryBySlug(params.category);
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  const { category: categorySlug } = await params;
+  const category = getAiCategoryBySlug(categorySlug);
 
   if (!category) {
     notFound();

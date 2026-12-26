@@ -7,7 +7,7 @@ const LERP_FACTOR = 0.1;
 const MAGNET_RADIUS = 80;
 
 export function useMagneticEffect(ref: RefObject<HTMLElement>) {
- const animationFrameRef = useRef<number>();
+ const animationFrameRef = useRef<number | undefined>(undefined);
  const posRef = useRef({ x: 0, y: 0 });
 
  useEffect(() => {

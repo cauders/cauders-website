@@ -19,8 +19,13 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function Page({ params }: { params: { industry: string } }) {
-  const targetHash = INDUSTRY_HASH_MAP[params.industry];
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ industry: string }>;
+}) {
+  const { industry } = await params;
+  const targetHash = INDUSTRY_HASH_MAP[industry];
   if (!targetHash) {
     notFound();
   }

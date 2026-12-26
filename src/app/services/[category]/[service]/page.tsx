@@ -25,12 +25,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { category: string; service: string };
+  params: Promise<{ category: string; service: string }>;
 }): Promise<Metadata> {
-  const category = getServiceCategoryBySlug(params.category);
-  const service = category?.services.find((s) => s.slug === params.service);
-  const serviceData = detailedServices[params.service];
-  const canonicalPath = `/services/${params.category}/${params.service}`;
+  const { category: categorySlug, service: serviceSlug } = await params;
+  const category = getServiceCategoryBySlug(categorySlug);
+  const service = category?.services.find((s) => s.slug === serviceSlug);
+  const serviceData = detailedServices[serviceSlug];
+  const canonicalPath = `/services/${categorySlug}/${serviceSlug}`;
 
   if (!category || !service || !serviceData) {
     return {
@@ -56,18 +57,19 @@ export async function generateMetadata({
   });
 }
 
-export default function Page({
+export default async function Page({
   params,
 }: {
-  params: { category: string; service: string };
+  params: Promise<{ category: string; service: string }>;
 }) {
-  const category = getServiceCategoryBySlug(params.category);
+  const { category: categorySlug, service: serviceSlug } = await params;
+  const category = getServiceCategoryBySlug(categorySlug);
 
   if (!category) {
     notFound();
   }
 
-  const service = category.services.find((s) => s.slug === params.service);
+  const service = category.services.find((s) => s.slug === serviceSlug);
 
   if (!service) {
     notFound();

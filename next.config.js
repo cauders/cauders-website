@@ -5,7 +5,6 @@ const nextConfig = {
   distDir: isDev && !process.env.VERCEL ? '.next-dev' : '.next',
   compress: true,
   poweredByHeader: false,
-  swcMinify: true,
   experimental: {
     optimizePackageImports: [
       'lucide-react',

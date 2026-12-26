@@ -35,7 +35,7 @@ const AccordionTrigger = React.forwardRef<
  {...props}
  >
  {children}
- {icon ? React.cloneElement(icon as React.ReactElement, { className: "h-4 w-4 shrink-0 transition-transform duration-200 accordion-icon" }) : <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 accordion-icon" />}
+ {icon ? React.cloneElement(icon as React.ReactElement<{ className?: string }>, { className: "h-4 w-4 shrink-0 transition-transform duration-200 accordion-icon" }) : <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 accordion-icon" />}
  </AccordionPrimitive.Trigger>
  </AccordionPrimitive.Header>
 ))

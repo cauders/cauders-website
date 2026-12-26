@@ -14,9 +14,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }): Promise<Metadata> {
-  const category = getServiceCategoryBySlug(params.category);
+  const { category: categorySlug } = await params;
+  const category = getServiceCategoryBySlug(categorySlug);
   if (!category) {
     return {
       title: 'Service Category Not Found',
@@ -31,16 +32,21 @@ export async function generateMetadata({
   });
 }
 
-export default function Page({ params }: { params: { category: string } }) {
-  const category = getServiceCategoryBySlug(params.category);
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  const { category: categorySlug } = await params;
+  const category = getServiceCategoryBySlug(categorySlug);
 
   if (!category) {
     const allCategories = getServiceCategories();
     const parentCategory = allCategories.find((c) =>
-      c.services.some((s) => s.slug === params.category)
+      c.services.some((s) => s.slug === categorySlug)
     );
     if (parentCategory) {
-      permanentRedirect(`/services/${parentCategory.slug}/${params.category}`);
+      permanentRedirect(`/services/${parentCategory.slug}/${categorySlug}`);
     }
     notFound();
   }
